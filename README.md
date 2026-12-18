@@ -1,6 +1,8 @@
 <p align="center"><img src="logo_torneos.png" alt="StatBench360 Torneos by GpM1978" width="140"></p>
 
-# StatBench360 Torneos
+# CupPlan360
+
+*Antes «StatBench360 Torneos».* Disponible en https://cupplan360.appsis360.com/
 
 Aplicación web para que el cuerpo técnico **planifique los partidos de un torneo, siga el partido en directo y controle los minutos de cada jugador**. Pensada para partidos cortos (2 partes de 20 minutos o similar), sin límite de cambios y con varios partidos el mismo día. Funciona en el móvil, en Fútbol 8 y en Fútbol 11, y mantiene la misma lógica y estética que **StatBench360**.
 
