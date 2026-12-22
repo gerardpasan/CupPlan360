@@ -105,7 +105,8 @@ Sin cuentas ni servidor propio: todo se queda en el dispositivo. El PDF se gener
 
 ## Próximas versiones
 
-- Rol de organizador y gestionar varios equipos (ser invitado al equipo de otro club conservando el tuyo).
+- Organizador, siguientes fases: calendario con horarios publicados, solicitud de alineaciones, anotador de partido, clasificación con desempates configurables y fases finales (diseño en el proyecto).
+- Gestionar varios equipos (ser invitado al equipo de otro club conservando el tuyo).
 - Propuesta de cruces de eliminatorias a partir de la clasificación.
 - Importar calendarios en PDF o Excel.
 - Funcionamiento sin conexión e instalación como app (PWA).
@@ -131,6 +132,11 @@ Sin cuentas ni servidor propio: todo se queda en el dispositivo. El PDF se gener
 | v18 | Equipo online: invitar a otros miembros del cuerpo técnico (enlace, sincronización, gana el último cambio) |
 | v19 | Control de tarjetas: 2.ª amarilla = expulsión (doble amarilla), un expulsado no recibe más tarjetas ni se sustituye, sanción de 1 partido tras roja y por acumulación de amarillas (configurable), reglas F8 / F11 separadas |
 | v20 | Notas e incidencias por voz: botón 🎤 que transcribe lo que dictas (Chrome/Android; en iPhone, micro del teclado) |
+| v25 | Varias modalidades a la vez (F7, F8, F11), cada una con su reglamento: duración, plantilla mínima y máxima, puntos, penaltis y notas. Los grupos son de cada modalidad y no se mezclan |
+| v24 | **Organizador (fase A)**: logotipo y paleta propios, categorías, equipos y grupos, invitaciones por enlace, plantilla del cuerpo técnico con dorsal fijo. Arreglo: el logo de la cabecera ya es el de CupPlan360 |
+| v26 | El cuerpo técnico invitado tiene un perfil limitado: plantilla, alineaciones, resultados y clasificaciones. Sin minutos ni partido en directo |
+| v27 | Vuelve la app propia de estadísticas y minutos del entrenador (privada). Plantilla: botón para cargarla en esa app; compartir el enlace del equipo con el cuerpo técnico. Resultados y clasificaciones de todo el torneo serán visibles para todos |
+| v28 | Fase B del organizador: calendario por categoría (generar liguilla, horarios automáticos por campos), resultados y clasificación automática (desempate por enfrentamiento directo, DG, GF), publicación con enlace público `#v=`, alineaciones del cuerpo técnico con plazo (30/45/60 min), semáforo del organizador y alineación del rival visible cuando ambos envían o termina el plazo. **Requiere ejecutar `supabase_cupplan_fase_b.sql` después del SQL de la fase A** |
 
 ## Tecnología
 
@@ -164,3 +170,26 @@ En «Nota» y en el comentario de cada incidencia (gol, tarjeta…) hay un botó
 
 ## Cambio de nombre (v22-v23)
 La aplicación de torneos pasa a llamarse **CupPlan360** (antes «StatBench360 Torneos»): nuevo logo (escudo «CP» con el texto «CupPlan360»), título, cabeceras, PDFs y textos para compartir. StatBench360 sigue siendo la app de partidos de liga y CupPlan360 sigue pudiendo importar su plantilla. Por compatibilidad no cambian los datos guardados (clave local `statbench360_torneo_v1`) ni las tablas de Supabase, así que no se pierde nada al actualizar.
+
+## Organizador de torneos (v24, fase A)
+Desde **Inicio → Soy organizador** se crea un torneo (hace falta la clave de alta, igual que en el equipo online) y se guarda en la nube.
+
+- **Marca**: logotipo propio y 8 paletas (más colores propios). Se envían con el enlace: el cuerpo técnico abre la app con tu logotipo, tus colores y el nombre del torneo.
+- **Categorías / modalidades**: se pueden crear varias a la vez (por ejemplo Sub-8 y Sub-10 en F8, Sub-14 en F11). Cada una tiene su reglamento: modalidad (F7, F8 o F11), duración de la fase previa y final con descanso, plantilla mínima y máxima, puntos, tanda de penaltis y notas que verá el cuerpo técnico. Se pueden duplicar.
+- **Equipos y grupos**: alta de uno o varios equipos, grupos a mano o por sorteo. Los grupos son propios de cada categoría: nunca se mezclan equipos de distintas modalidades, y si cambias un equipo de categoría pierde su grupo.
+- **Invitar**: cada equipo recibe un enlace único (por WhatsApp o copiado) con un mensaje editable.
+- **Cuerpo técnico (invitado)**: con el enlace de su equipo gestiona **solo la plantilla de su equipo** en el torneo (jugadores con dorsal y posición, y cuerpo técnico; sin dorsales repetidos ni superar la plantilla máxima) y, en las siguientes fases, la alineación de cada partido. Puede **ver** los resultados, estadísticas y clasificaciones de todo el torneo, que son públicos. Puede reenviar su enlace a su cuerpo técnico (misma gestión, bajo su responsabilidad).
+- **Estadísticas y minutos propios**: el entrenador sigue llevando sus partidos como en StatBench360, con todo el detalle que quiera (pestaña **Mi app**). Son privados y no se publican, salvo que comparta el código de equipo online (Ajustes → Cuerpo técnico) con otras personas, que tendrán las mismas opciones. El acta oficial la lleva el organizador.
+- **Plantillas**: el organizador ve qué equipos han enviado la suya, corrige dorsales y nombres y puede **cerrar las plantillas**: desde ese momento los dorsales son fijos y solo los cambia él.
+
+Requiere ejecutar una vez `supabase_cupplan_organizador.sql` en Supabase (SQL Editor). No modifica nada existente. Las tablas niegan todo acceso directo; los códigos se guardan como hash. Cada equipo solo ve su propia plantilla. El código del organizador se guarda en este dispositivo: anótalo para entrar desde otro.
+
+Pendiente en las siguientes fases: calendario con horarios publicados, alineaciones antes de cada partido, anotador con código de partido, clasificación automática con desempates configurables, fases finales y sanciones. Límite de intentos fallidos de códigos en servidor: pendiente.
+
+
+## Fase B (v28): calendario, alineaciones y enlace público
+
+1. Ejecuta en Supabase, una vez, `supabase_cupplan_organizador.sql` y después `supabase_cupplan_fase_b.sql`.
+2. Organizador → pestaña **Partidos**: crea partidos, genera la liguilla de cada grupo, asigna horarios automáticos, introduce resultados y publica el torneo.
+3. El enlace público (`#v=`) muestra partidos y clasificaciones a cualquiera, sin códigos de equipo.
+4. Cada entrenador, desde su enlace, ve todos los partidos y envía la alineación de los suyos hasta el plazo configurado.
