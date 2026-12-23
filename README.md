@@ -145,6 +145,7 @@ Sin cuentas ni servidor propio: todo se queda en el dispositivo. El PDF se gener
 | v30 | Pantalla de bienvenida por perfil (organizador / entrenador o familia / solo mis estadísticas) en vez de pedir modalidad y minutos al entrar |
 | v31 | Perfil de entrenador bloqueado: entra solo con el enlace de su equipo; no configura nada del torneo (solo plantilla, alineaciones, estadísticas de sus partidos y seguimiento de grupos y clasificaciones). Sus partidos y plantilla pasan solos a Estadísticas |
 | v32 | Fase C: modo **anotador** (enlace propio, partidos asignados, alineaciones, cronómetro, goles, tarjetas, cambios opcionales, MVP, incidencias, cola sin conexión); alineación cerrada por el anotador 15 min antes (los dos entrenadores ven las dos); resultados en directo, goleadores y detalle del partido en el enlace público; clave de organizador propia (sin clave de alta del programador) |
+| v33 | Botón «atrás» del móvil y del navegador: cierra hoja/pantalla/pestaña y vuelve al nivel anterior en vez de salir de la app |
 
 ## Tecnología
 
