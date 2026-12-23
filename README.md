@@ -144,6 +144,7 @@ Sin cuentas ni servidor propio: todo se queda en el dispositivo. El PDF se gener
 | v29 | App instalable (PWA): manifiesto, iconos, funciona sin conexión, tarjeta «Llévala en el móvil», pegar enlace o código en la app instalada, la app instalada abre directamente el perfil de entrenador guardado, y organizador ensanchado en pantalla de PC, **importar listados de equipo en Excel** (solo dorsal, nombre y club; la categoría la elige el organizador) y código de equipo visible, copiable y regenerable |
 | v30 | Pantalla de bienvenida por perfil (organizador / entrenador o familia / solo mis estadísticas) en vez de pedir modalidad y minutos al entrar |
 | v31 | Perfil de entrenador bloqueado: entra solo con el enlace de su equipo; no configura nada del torneo (solo plantilla, alineaciones, estadísticas de sus partidos y seguimiento de grupos y clasificaciones). Sus partidos y plantilla pasan solos a Estadísticas |
+| v32 | Fase C: modo **anotador** (enlace propio, partidos asignados, alineaciones, cronómetro, goles, tarjetas, cambios opcionales, MVP, incidencias, cola sin conexión); alineación cerrada por el anotador 15 min antes (los dos entrenadores ven las dos); resultados en directo, goleadores y detalle del partido en el enlace público; clave de organizador propia (sin clave de alta del programador) |
 
 ## Tecnología
 
@@ -212,3 +213,13 @@ Pendiente en las siguientes fases: calendario con horarios publicados, alineacio
 ## Importar listados de equipo (v29)
 
 Equipos → **Importar Excel**: elige la categoría/modalidad y sube uno o varios listados `.xlsx` (un archivo = un equipo). Solo se leen la columna A (dorsal), la B (nombre) y el nombre del club; no se leen DNI, fechas, teléfonos ni direcciones. Después, en **Invitar** (o en la ficha del equipo) envías a cada entrenador su enlace o código; «Generar código nuevo» invalida el anterior.
+
+## Anotador y alineaciones (v32, fase C)
+
+Ejecuta en Supabase, en este orden y una sola vez cada uno: `supabase_cupplan_organizador.sql` (A) → `supabase_cupplan_fase_b.sql` (B) → `supabase_cupplan_fase_c.sql` (C). La C solo sustituye funciones y crea tablas nuevas; no borra datos.
+
+- **Organizador**: pestaña *Anotadores* (crear, enviar enlace por WhatsApp, regenerar código, asignar por campo o partido a partido). La clave de organizador la elige él (mínimo 12 letras y números); no hay clave de alta del programador.
+- **Anotador** (`#s=código`): ve todo el calendario, abre solo sus partidos asignados, edita las alineaciones de los dos equipos hasta cerrarlas, empieza el partido, cronometra, anota goles (con propia puerta), tarjetas y cambios (opcional), elige el MVP y apunta incidencias. Lo anotado se guarda en el dispositivo y se envía cuando hay conexión.
+- **Alineaciones**: el entrenador la envía y la cambia hasta que el anotador la cierra (aviso 15 min antes). Cerrada o empezado el partido, nadie la toca; los dos entrenadores ven las dos.
+- **Avisos**: banner y aviso del navegador mientras la app está abierta; no hay notificaciones push con la app cerrada.
+- **Familias**: el enlace público muestra resultados en directo, goleadores y el detalle de cada partido (sin incidencias).
