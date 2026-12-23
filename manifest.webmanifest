@@ -1,0 +1,18 @@
+{
+  "name": "CupPlan360 - Torneos de fútbol",
+  "short_name": "CupPlan360",
+  "description": "Organiza torneos de fútbol base: equipos, calendario, alineaciones, resultados y clasificaciones.",
+  "lang": "es",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#00122E",
+  "theme_color": "#002B66",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
