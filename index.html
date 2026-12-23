@@ -1884,7 +1884,7 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
   function vTeams() {
     const d = ORG.d; if (!d.cats.length) return '<div class="card"><p class="mut">Primero crea al menos una categoría en la pestaña Categorías.</p></div>';
     const fc = ORG.fcat && catOf(ORG.fcat) ? ORG.fcat : '', cats = d.cats.filter(c => !fc || c.id === fc);
-    let h = `<div class="card"><label style="margin-top:0">Categoría / modalidad</label><select id="o_fcat"><option value="">Todas</option>${d.cats.map(c => `<option value="${esc(c.id)}" ${c.id === fc ? 'selected' : ''}>${esc(c.n)} (${esc(c.mod)})</option>`).join('')}</select><div class="row" style="margin-top:8px"><button class="btn s" data-o="teamadd">+ Equipo</button><button class="btn s g" data-o="teambulk">+ Varios</button></div></div>`;
+    let h = `<div class="card"><label style="margin-top:0">Categoría / modalidad</label><select id="o_fcat"><option value="">Todas</option>${d.cats.map(c => `<option value="${esc(c.id)}" ${c.id === fc ? 'selected' : ''}>${esc(c.n)} (${esc(c.mod)})</option>`).join('')}</select><div class="row" style="margin-top:8px"><button class="btn s" data-o="teamadd">+ Equipo</button><button class="btn s g" data-o="impopen">📥 Importar Excel</button><button class="btn s g" data-o="teambulk">+ Varios</button></div></div>`;
     cats.forEach(c => {
       const ts = d.teams.filter(t => t.cat === c.id).sort((a, b) => (a.g || 'Z').localeCompare(b.g || 'Z') || a.n.localeCompare(b.n));
       h += `<div class="card"><h2>${esc(c.n)} · ${esc(c.mod)} · ${ts.length} equipos</h2>${ts.length ? ts.map(t => `<div class="mr" data-o="teamopen" data-id="${esc(t.id)}" style="cursor:pointer"><span><b>${esc(t.n)}</b><br><span class="mut">${t.g ? 'Grupo ' + esc(t.g) : 'Sin grupo'}</span></span>${status(t)}</div>`).join('') : '<p class="mut">Sin equipos.</p>'}${ts.length > 1 ? `<div class="row" style="margin-top:8px"><button class="btn s g" data-o="draw" data-id="${esc(c.id)}">🎲 Sorteo de grupos</button></div>` : ''}</div>`;
@@ -1903,6 +1903,90 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
     if (!names.length || !catOf(cat)) { toast('Escribe al menos un nombre'); return; } if (ORG.d.teams.length + names.length > 300) { toast('Máximo 300 equipos'); return; }
     names.forEach(n => ORG.d.teams.push({ id: rid('t'), n, cat, g: '', locked: false, code: rndCode(16) })); orgSave(); closeSheet2(); orgRender(); toast(names.length + ' equipo(s) añadidos');
   }
+  // ---------- importar listado de equipo (Excel) ----------
+  // Solo se leen la columna A (dorsal), la columna B (nombre) y el club (celda al lado de «CLUB»). El resto de columnas del listado no se leen.
+  async function zipEntries(buf) {
+    const dv = new DataView(buf), u8 = new Uint8Array(buf); let e = -1;
+    for (let i = u8.length - 22; i >= Math.max(0, u8.length - 70000); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+    if (e < 0) throw new Error('no es un archivo Excel (.xlsx)');
+    const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true); const out = {};
+    for (let k = 0; k < n; k++) {
+      if (dv.getUint32(p, true) !== 0x02014b50) break;
+      const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+      const name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nl)); out[name] = { method, csize, off }; p += 46 + nl + xl + cl;
+    }
+    return { out, dv, u8 };
+  }
+  async function zipText(z, name) {
+    const f = z.out[name]; if (!f) return ''; const o = f.off, nl = z.dv.getUint16(o + 26, true), xl = z.dv.getUint16(o + 28, true), start = o + 30 + nl + xl, raw = z.u8.subarray(start, start + f.csize);
+    if (f.method === 0) return new TextDecoder().decode(raw);
+    if (typeof DecompressionStream === 'undefined') throw new Error('este navegador no puede leer Excel; usa Chrome o Safari actualizados');
+    const ds = new DecompressionStream('deflate-raw'), w = ds.writable.getWriter(); w.write(raw); w.close();
+    return new TextDecoder().decode(await new Response(ds.readable).arrayBuffer());
+  }
+  const xmlTxt = t => { const d = new DOMParser().parseFromString('<r>' + t + '</r>', 'text/xml'); return d.documentElement.textContent; };
+  async function xlsxListado(file) {
+    if (file.size > 4e6) throw new Error('el archivo es demasiado grande');
+    const z = await zipEntries(await file.arrayBuffer());
+    const sheetName = Object.keys(z.out).filter(k => /^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort((a, b) => parseInt(a.replace(/\D/g, '')) - parseInt(b.replace(/\D/g, '')))[0];
+    if (!sheetName) throw new Error('no encuentro la hoja');
+    const sheet = new DOMParser().parseFromString(await zipText(z, sheetName), 'text/xml'), cells = {}, need = new Set();
+    sheet.querySelectorAll('c').forEach(c => { const r = c.getAttribute('r') || ''; if (!/^[AB]\d{1,3}$/.test(r)) return; const t = c.getAttribute('t'), v = c.querySelector('v'), is = c.querySelector('is');
+      if (t === 's' && v) { cells[r] = { s: +v.textContent }; need.add(+v.textContent); } else if (t === 'inlineStr' && is) cells[r] = { v: is.textContent }; else if (v) cells[r] = { v: v.textContent }; });
+    let strs = {};
+    if (need.size && z.out['xl/sharedStrings.xml']) {
+      const xml = await zipText(z, 'xl/sharedStrings.xml'), parts = xml.split(/<si[ >]/).slice(1);
+      need.forEach(i => { const part = parts[i]; if (part == null) return; strs[i] = [...part.matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(m => xmlTxt(m[1])).join(''); });
+    }
+    const val = r => { const c = cells[r]; if (!c) return ''; return String(c.s != null ? (strs[c.s] || '') : (c.v || '')).trim(); };
+    let hdr = 4, club = '';
+    for (let r = 1; r <= 12; r++) { const a = val('A' + r); if (/^club$/i.test(a)) club = clean(val('B' + r), 40); if (/dorsal/i.test(a)) { hdr = r; break; } }
+    const players = [], warn = [], seen = new Set();
+    for (let r = hdr + 1; r <= hdr + 60; r++) {
+      const a = val('A' + r), b = clean(val('B' + r), 40); if (!b) continue;
+      let num = a.replace(/\.0+$/, ''); if (!/^\d{1,2}$/.test(num)) { warn.push(`«${b}»: dorsal no válido`); num = ''; }
+      if (num && seen.has(num)) { warn.push(`Dorsal ${num} repetido (${b})`); num = ''; } if (num) seen.add(num);
+      players.push({ id: rid('p'), name: b, num, pos: '' });
+    }
+    return { club, players, warn };
+  }
+  const IMP = { items: [], busy: false };
+  function impSheet() {
+    sheet2(`<h3>Importar listados de equipos</h3>
+      <div class="note" style="margin:6px 0">Sube el listado en Excel (.xlsx) que enviaste a los clubes. <b>Solo se leen el dorsal y el nombre</b> (columnas A y B) y el nombre del club. DNI, fecha de nacimiento, teléfono, dirección y demás no se leen ni se guardan. Puedes subir varios archivos a la vez: un archivo es un equipo.</div>
+      <label>Categoría / modalidad de estos equipos</label><select id="o_ic">${catOpts(ORG.fcat || (ORG.d.cats[0] || {}).id)}</select>
+      <label>Archivos Excel</label><input id="o_if" type="file" accept=".xlsx" multiple>
+      <div id="o_ip" style="margin-top:10px"></div>`);
+    IMP.items = [];
+  }
+  async function impFiles(files) {
+    const box = $('#o_ip'); if (!box) return; IMP.items = []; box.innerHTML = '<p class="mut">Leyendo…</p>';
+    for (const f of [...files].slice(0, 40)) {
+      try { const r = await xlsxListado(f); IMP.items.push({ file: f.name, club: r.club, players: r.players, warn: r.warn, ok: r.players.length > 0 }); }
+      catch (e) { IMP.items.push({ file: f.name, club: '', players: [], warn: [e.message], ok: false }); }
+    }
+    impPreview();
+  }
+  function impPreview() {
+    const box = $('#o_ip'); if (!box) return; const cat = ($('#o_ic') || {}).value;
+    box.innerHTML = IMP.items.map((it, i) => { const ex = ORG.d.teams.find(t => t.cat === cat && t.n.toLowerCase() === (it.club || '').toLowerCase());
+      return `<div class="card"><h2>${esc(it.file)}</h2>${it.ok ? `<label style="margin-top:0">Nombre del equipo</label><input data-ii="${i}" value="${esc(it.club)}" maxlength="40" placeholder="Nombre del equipo"><p class="mut" style="margin-top:6px">${it.players.length} jugadores: ${it.players.slice(0, 4).map(p => (p.num ? '#' + esc(p.num) + ' ' : '') + esc(p.name.split(' ')[0])).join(', ')}${it.players.length > 4 ? '…' : ''}</p>${ex ? '<p class="warn">Ya existe un equipo con este nombre en la categoría: se actualizará su plantilla.</p>' : ''}` : '<p class="warn">No se han encontrado jugadores con nombre en este archivo.</p>'}${it.warn.length ? `<p class="mut" style="margin-top:6px">⚠ ${it.warn.slice(0, 4).map(esc).join(' · ')}${it.warn.length > 4 ? ' · …' : ''}</p>` : ''}</div>`; }).join('')
+      + (IMP.items.some(i => i.ok) ? '<button class="btn" data-o="impgo">Crear equipos y cargar plantillas</button>' : '');
+  }
+  async function impGo() {
+    if (IMP.busy) return; const cat = ($('#o_ic') || {}).value; if (!catOf(cat)) { toast('Elige la categoría'); return; }
+    const list = IMP.items.filter(i => i.ok).map((it, k) => ({ it, name: clean((document.querySelector(`[data-ii="${IMP.items.indexOf(it)}"]`) || {}).value, 40) }));
+    if (list.some(x => !x.name)) { toast('Falta el nombre de algún equipo'); return; }
+    if (new Set(list.map(x => x.name.toLowerCase())).size !== list.length) { toast('Hay dos archivos con el mismo nombre de equipo'); return; }
+    IMP.busy = true; toast('Importando…'); const made = [];
+    list.forEach(x => { let t = ORG.d.teams.find(q => q.cat === cat && q.n.toLowerCase() === x.name.toLowerCase()); if (!t) { if (ORG.d.teams.length >= 300) return; t = { id: rid('t'), n: x.name, cat, g: '', locked: false, code: rndCode(16) }; ORG.d.teams.push(t); } made.push({ t, players: x.it.players }); });
+    orgPersist(); clearTimeout(orgTimer); ORG.saving = true; await orgPush();
+    if (ORG.err) { IMP.busy = false; toast('No se pudo guardar en la nube: ' + ORG.err); return; }
+    let ok = 0, fail = [];
+    for (const m of made) { try { const d = sanRoster({ players: m.players, staff: (ORG.ros[m.t.id] || { data: { staff: [] } }).data.staff }); const rev = await rpc('cp_org_roster_set', { p_code: ORG.code, p_team_id: m.t.id, p_data: d }); ORG.ros[m.t.id] = { data: d, rev: Number(rev) || 1, locked: !!m.t.locked, at: new Date().toISOString() }; ok++; } catch (e) { fail.push(m.t.n + ': ' + e.message); } }
+    IMP.busy = false; ORG.tab = 'inv'; closeSheet2(); orgRender();
+    toast(ok + ' equipo(s) cargados' + (fail.length ? ' · ' + fail.length + ' con error' : '') + '. Ahora envía a cada entrenador su enlace.'); if (fail.length) setTimeout(() => alert('Revisa estos equipos:\n' + fail.join('\n')), 300);
+  }
   function teamSheet(id) {
     const t = ORG.d.teams.find(x => x.id === id); if (!t) return; const r = rosOf(id), ps = r ? r.data.players.slice().sort((a, b) => (+a.num || 999) - (+b.num || 999)) : [];
     sheet2(`<h3>${esc(t.n)}</h3>
@@ -1911,7 +1995,9 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
       <button class="btn" data-o="teamupd" data-id="${esc(id)}" style="margin-top:10px">Guardar</button>
       <div class="card" style="margin-top:12px"><h2>Plantilla · ${ps.length} jugadores</h2>${ps.length ? ps.map(p => `<div class="mr"><span><b>${p.num ? '#' + esc(p.num) : '–'}</b> ${esc(p.name || 'Sin nombre')}</span><span class="mut">${esc(p.pos)}</span></div>`).join('') : '<p class="mut">Aún no han enviado la plantilla.</p>'}${r && r.data.staff.length ? '<p class="mut" style="margin-top:8px">' + r.data.staff.map(s => esc(s.r) + ': ' + esc(s.n)).join(' · ') + '</p>' : ''}
         ${ps.length ? `<button class="btn s g" data-o="roseditor" data-id="${esc(id)}" style="margin-top:8px">Corregir dorsales / nombres</button>` : ''}</div>
-      <div class="row" style="margin-top:8px"><button class="btn s g" data-o="wa" data-id="${esc(id)}">WhatsApp</button><button class="btn s g" data-o="cp" data-id="${esc(id)}">Copiar enlace</button></div>
+      <div class="card" style="margin-top:8px"><h2>Código y enlace del equipo</h2><p class="mut" style="margin-bottom:6px">Cada equipo tiene su propio código. Envíaselo a su entrenador: con el enlace entra directo.</p><div style="font-family:monospace;font-size:16px;letter-spacing:1px;word-break:break-all;color:var(--yel)">${esc(t.code)}</div>
+        <div class="row" style="margin-top:8px"><button class="btn s" data-o="wa" data-id="${esc(id)}">Enviar por WhatsApp</button><button class="btn s g" data-o="cp" data-id="${esc(id)}">Copiar enlace</button></div>
+        <div class="row" style="margin-top:6px"><button class="btn s g" data-o="cocode" data-id="${esc(id)}">Copiar código</button><button class="btn s g" data-o="coregen" data-id="${esc(id)}">Generar código nuevo</button></div></div>
       <button class="btn r" data-o="teamdel" data-id="${esc(id)}" style="margin-top:8px">Eliminar equipo</button>`);
   }
   function teamUpd(id) {
@@ -2206,6 +2292,9 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
       else if (a === 'drawclear') { ORG.d.teams.filter(t => t.cat === id).forEach(t => { t.g = ''; }); orgSave(); closeSheet2(); orgRender(); }
       else if (a === 'lockall') { const on = v === '1'; if (confirm(on ? '¿Cerrar todas las plantillas? Los cuerpos técnicos ya no podrán cambiarlas.' : '¿Reabrir todas las plantillas?')) { ORG.d.teams.forEach(t => { t.locked = on; }); orgSave(); orgRender(); } }
       else if (a === 'wa') { const t = ORG.d.teams.find(x => x.id === id); if (t) { const tx = msgFor(t); if (navigator.share) navigator.share({ text: tx }).catch(() => {}); else window.open('https://wa.me/?text=' + encodeURIComponent(tx), '_blank', 'noopener,noreferrer'); } }
+      else if (a === 'impopen') impSheet(); else if (a === 'impgo') impGo();
+      else if (a === 'cocode') { const t = ORG.d.teams.find(x => x.id === id); if (t) copy(t.code, 'Código copiado'); }
+      else if (a === 'coregen') { const t = ORG.d.teams.find(x => x.id === id); if (t && confirm('Se creará un código nuevo para «' + t.n + '». El enlace anterior dejará de funcionar y tendrás que enviar el nuevo al entrenador. ¿Continuar?')) { t.code = rndCode(16); orgSave(); teamSheet(id); toast('Código nuevo creado. Envíaselo al entrenador'); } }
       else if (a === 'cp') { const t = ORG.d.teams.find(x => x.id === id); if (t) copy(msgFor(t), 'Mensaje con enlace copiado'); }
       else if (a === 'cpall') copy(ORG.d.teams.map(t => t.n + ' (' + ((catOf(t.cat) || {}).n || '') + '): ' + link(t)).join('\n'), 'Enlaces copiados');
       else if (a === 'cpcode') copy(ORG.code, 'Código copiado');
@@ -2239,6 +2328,8 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
       else if (t.id === 'o_msg') { ORG.d.msg = clean(t.value, 400); orgSave(); }
     }
     if (t.id === 'v_cat' || t.id === 'v_team') { const st = VW.on ? VW : (CO.on ? CO.v : null); if (st && MODEF) { if (t.id === 'v_cat') { st.cat = t.value; st.team = VW.on ? '' : ''; } else st.team = t.value; MODEF(); } return; }
+    if (t.id === 'o_if' && ORG.on) { impFiles(t.files || []); return; }
+    if (t.id === 'o_ic' && ORG.on) { impPreview(); return; }
     if (ORG.on && ORG.d) { if (t.id === 'o_lm') { ORG.d.lineMin = num(t.value, 45, 0, 240); orgSave(); } else if (t.id === 'o_gcat') { ORG.gcat = t.value; orgRender(); } }
     if (t.id === 'ln_cap' && CO.on) { LD.cap = t.value; return; }
     if (CO.on && !CO.locked) {

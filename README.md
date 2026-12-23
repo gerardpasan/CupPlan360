@@ -141,7 +141,7 @@ Sin cuentas ni servidor propio: todo se queda en el dispositivo. El PDF se gener
 | v26 | El cuerpo técnico invitado tiene un perfil limitado: plantilla, alineaciones, resultados y clasificaciones. Sin minutos ni partido en directo |
 | v27 | Vuelve la app propia de estadísticas y minutos del entrenador (privada). Plantilla: botón para cargarla en esa app; compartir el enlace del equipo con el cuerpo técnico. Resultados y clasificaciones de todo el torneo serán visibles para todos |
 | v28 | Fase B del organizador: calendario por categoría (generar liguilla, horarios automáticos por campos), resultados y clasificación automática (desempate por enfrentamiento directo, DG, GF), publicación con enlace público `#v=`, alineaciones del cuerpo técnico con plazo (30/45/60 min), semáforo del organizador y alineación del rival visible cuando ambos envían o termina el plazo. **Requiere ejecutar `supabase_cupplan_fase_b.sql` después del SQL de la fase A** |
-| v29 | App instalable (PWA): manifiesto, iconos, funciona sin conexión, tarjeta «Llévala en el móvil», pegar enlace o código en la app instalada, la app instalada abre directamente el perfil de entrenador guardado, y organizador ensanchado en pantalla de PC |
+| v29 | App instalable (PWA): manifiesto, iconos, funciona sin conexión, tarjeta «Llévala en el móvil», pegar enlace o código en la app instalada, la app instalada abre directamente el perfil de entrenador guardado, y organizador ensanchado en pantalla de PC, **importar listados de equipo en Excel** (solo dorsal, nombre y club; la categoría la elige el organizador) y código de equipo visible, copiable y regenerable |
 
 ## Tecnología
 
@@ -206,3 +206,7 @@ Pendiente en las siguientes fases: calendario con horarios publicados, alineacio
 - **iPhone/iPad:** abre en Safari → Compartir → Añadir a pantalla de inicio. En iOS la app instalada tiene su propio almacenamiento: abre el enlace del equipo una vez dentro de la app, o pégalo en «Tengo un enlace o código».
 - Familias: no necesitan instalar nada; basta el enlace público `#v=`.
 - Para que todos los dispositivos renueven la copia guardada, sube `VERSION` en `sw.js`.
+
+## Importar listados de equipo (v29)
+
+Equipos → **Importar Excel**: elige la categoría/modalidad y sube uno o varios listados `.xlsx` (un archivo = un equipo). Solo se leen la columna A (dorsal), la B (nombre) y el nombre del club; no se leen DNI, fechas, teléfonos ni direcciones. Después, en **Invitar** (o en la ficha del equipo) envías a cada entrenador su enlace o código; «Generar código nuevo» invalida el anterior.
