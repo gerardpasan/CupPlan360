@@ -142,6 +142,8 @@ Sin cuentas ni servidor propio: todo se queda en el dispositivo. El PDF se gener
 | v27 | Vuelve la app propia de estadísticas y minutos del entrenador (privada). Plantilla: botón para cargarla en esa app; compartir el enlace del equipo con el cuerpo técnico. Resultados y clasificaciones de todo el torneo serán visibles para todos |
 | v28 | Fase B del organizador: calendario por categoría (generar liguilla, horarios automáticos por campos), resultados y clasificación automática (desempate por enfrentamiento directo, DG, GF), publicación con enlace público `#v=`, alineaciones del cuerpo técnico con plazo (30/45/60 min), semáforo del organizador y alineación del rival visible cuando ambos envían o termina el plazo. **Requiere ejecutar `supabase_cupplan_fase_b.sql` después del SQL de la fase A** |
 | v29 | App instalable (PWA): manifiesto, iconos, funciona sin conexión, tarjeta «Llévala en el móvil», pegar enlace o código en la app instalada, la app instalada abre directamente el perfil de entrenador guardado, y organizador ensanchado en pantalla de PC, **importar listados de equipo en Excel** (solo dorsal, nombre y club; la categoría la elige el organizador) y código de equipo visible, copiable y regenerable |
+| v30 | Pantalla de bienvenida por perfil (organizador / entrenador o familia / solo mis estadísticas) en vez de pedir modalidad y minutos al entrar |
+| v31 | Perfil de entrenador bloqueado: entra solo con el enlace de su equipo; no configura nada del torneo (solo plantilla, alineaciones, estadísticas de sus partidos y seguimiento de grupos y clasificaciones). Sus partidos y plantilla pasan solos a Estadísticas |
 
 ## Tecnología
 
