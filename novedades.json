@@ -1,5 +1,14 @@
 [
  {
+  "version": "v39",
+  "fecha": "25/12/2026",
+  "titulo": "Los torneos antiguos se borran solos",
+  "cambios": [
+   "Un torneo online se borra del servidor cuando pasa 12 meses sin ningún cambio. Antes puedes exportarlo.",
+   "Está explicado en «Privacidad», en el pie."
+  ]
+ },
+ {
   "version": "v38",
   "fecha": "25/12/2026",
   "titulo": "Más seguridad y privacidad",

@@ -150,6 +150,7 @@ Sin cuentas ni servidor propio: todo se queda en el dispositivo. El PDF se gener
 | v36 | Cuerpo técnico: estadísticas de partido más visibles (tarjeta en «Mi equipo», botón en cada partido propio, tocar un partido abre directo planificación y seguimiento en vez de editar el partido) |
 | v37 | Enlace «Privacidad» en el pie con el compromiso de privacidad y lo que guarda la app (`privacidad360.js`) |
 | v38 | Seguridad: límite de códigos equivocados por conexión, clave de organizador comprobada en el servidor, límite de torneos nuevos por conexión, incidencias solo para el organizador y el anotador del partido, y opción de ocultar nombres al público. **Requiere ejecutar antes `supabase_cupplan_v38_seguridad.sql`** |
+| v39 | Un torneo online se borra del servidor tras 12 meses sin cambios (tarea diaria `appsis360-inactivos`, función `cp_limpiar_inactivos`) |
 
 ## Tecnología
 
