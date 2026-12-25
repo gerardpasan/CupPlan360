@@ -1,5 +1,15 @@
 [
  {
+  "version": "v38",
+  "fecha": "25/12/2026",
+  "titulo": "Más seguridad y privacidad",
+  "cambios": [
+   "El organizador puede ocultar los nombres de los jugadores en el enlace público y dejar solo el dorsal (Partidos → Publicación).",
+   "Las incidencias que apunta el anotador las ve el organizador en la ficha del partido, y no llegan a los demás anotadores.",
+   "Si se prueban muchos códigos equivocados desde una misma conexión, se bloquean nuevos intentos durante 15 minutos."
+  ]
+ },
+ {
   "version": "v37",
   "fecha": "25/12/2026",
   "titulo": "Tu privacidad, a la vista",
