@@ -3,10 +3,10 @@
  * Estrategia: red primero para la página (las actualizaciones llegan al momento) y copia guardada si no hay red.
  * Para forzar que todos los dispositivos renueven sus copias, sube VERSION.
  */
-const VERSION = 'v35';
+const VERSION = 'v36';
 const CACHE = 'cupplan360-' + VERSION;
 const SCOPE = self.registration.scope;
-const SHELL = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'logo_cupplan360.png'].map(p => new URL(p, SCOPE).href);
+const SHELL = ['index.html', 'aviso360.js', 'novedades.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'logo_cupplan360.png'].map(p => new URL(p, SCOPE).href);
 const INDEX = new URL('index.html', SCOPE).href;
 
 self.addEventListener('install', e => {
