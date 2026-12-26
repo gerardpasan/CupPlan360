@@ -1,5 +1,13 @@
 [
  {
+  "version": "v40",
+  "fecha": "27/12/2026",
+  "titulo": "Más fácil de usar",
+  "cambios": [
+   "Nuevo «Letra grande» en el pie: elige entre letra normal, grande o muy grande. Se guarda en este dispositivo."
+  ]
+ },
+ {
   "version": "v39",
   "fecha": "25/12/2026",
   "titulo": "Los torneos antiguos se borran solos",
