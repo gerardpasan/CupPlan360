@@ -1,10 +1,10 @@
 [
  {
-  "version": "v40",
+  "version": "v41",
   "fecha": "27/12/2026",
   "titulo": "Más fácil de usar",
   "cambios": [
-   "Nuevo «Letra grande» en el pie: elige entre letra normal, grande o muy grande. Se guarda en este dispositivo."
+   "Pie más corto, para que se vea entero en móviles pequeños."
   ]
  },
  {

@@ -152,6 +152,7 @@ Sin cuentas ni servidor propio: todo se queda en el dispositivo. El PDF se gener
 | v38 | Seguridad: límite de códigos equivocados por conexión, clave de organizador comprobada en el servidor, límite de torneos nuevos por conexión, incidencias solo para el organizador y el anotador del partido, y opción de ocultar nombres al público. **Requiere ejecutar antes `supabase_cupplan_v38_seguridad.sql`** |
 | v39 | Un torneo online se borra del servidor tras 12 meses sin cambios (tarea diaria `appsis360-inactivos`, función `cp_limpiar_inactivos`) |
 | v40 | Enlace «Letra grande» en el pie (normal, grande o muy grande) con `colores360.js` |
+| v41 | Se retira «Letra grande»; pie más corto |
 
 ## Tecnología
 
