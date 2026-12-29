@@ -1654,9 +1654,9 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
       msg: clean(d.msg, 400), pub: d.pub === '1' ? '1' : '', nonames: d.nonames === '1' ? '1' : '', pubcode: /^[a-z0-9]{16,64}$/.test(String(d.pubcode || '')) ? d.pubcode : rndCode(16), tz: clean(d.tz, 40) || tzNow(), lineMin: num(d.lineMin, 45, 0, 240),
       fields: (Array.isArray(d.fields) ? d.fields : []).slice(0, 40).map(x => { x = x || {}; return { id: ID.test(String(x.id || '')) ? String(x.id) : rid('f'), n: clean(x.n, 20), mods: (Array.isArray(x.mods) ? x.mods : []).filter(q => MODS[q]).slice(0, 3) }; }).filter(x => x.n),
       days: (Array.isArray(d.days) ? d.days : []).slice(0, 60).map(x => { x = x || {}; return { id: ID.test(String(x.id || '')) ? String(x.id) : rid('d'), d: DRE.test(x.d || '') ? x.d : '', a: TRE.test(x.a || '') ? x.a : '09:00', z: TRE.test(x.z || '') ? x.z : '20:00', ph: x.ph === 'E' ? 'E' : x.ph === 'G' ? 'G' : '', no: (Array.isArray(x.no) ? x.no : []).map(String).filter(q => ID.test(q)).slice(0, 40) }; }).filter(x => x.d),
-      gap: num(d.gap, 5, 0, 60), maxd: num(d.maxd, 3, 1, 20), rest: num(d.rest, 20, 0, 300), calG: d.calG === '1' ? '1' : '', calE: d.calE === '1' ? '1' : '' };
+      gap: num(d.gap, 5, 0, 60), maxd: num(d.maxd, 3, 1, 20), rest: num(d.rest, 60, 0, 300), calG: d.calG === '1' ? '1' : '', calE: d.calE === '1' ? '1' : '' };
   }
-  const mkOrgDefault = name => ({ name: clean(name, 80), brand: { id: 'azul', pal: { b: '#04112b', a: '#ffcc00' }, logo: '' }, cats: [], teams: [], matches: [], scorers: [], msg: '', pub: '', nonames: '', pubcode: rndCode(16), tz: tzNow(), lineMin: 45, fields: [], days: [], gap: 5, maxd: 3, rest: 20, calG: '', calE: '' });
+  const mkOrgDefault = name => ({ name: clean(name, 80), brand: { id: 'azul', pal: { b: '#04112b', a: '#ffcc00' }, logo: '' }, cats: [], teams: [], matches: [], scorers: [], msg: '', pub: '', nonames: '', pubcode: rndCode(16), tz: tzNow(), lineMin: 45, fields: [], days: [], gap: 5, maxd: 3, rest: 60, calG: '', calE: '' });
 
 
   // ====================================================================
@@ -2341,7 +2341,7 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
   function calRead() {
     CAL.f.forEach((f, i) => { const e = $('#cf_n' + i); if (e) f.n = clean(e.value, 20); });
     CAL.d.forEach((x, i) => { const g = k => ($('#cd_' + k + i) || {}).value; if (g('d') == null) return; x.d = DRE.test(g('d')) ? g('d') : ''; x.a = TRE.test(g('a')) ? g('a') : ''; x.z = TRE.test(g('z')) ? g('z') : ''; x.ph = g('p') || ''; });
-    if ($('#c_gap')) { CAL.gap = num($('#c_gap').value, 5, 0, 60); CAL.maxd = num($('#c_max').value, 3, 1, 20); CAL.rest = num($('#c_rest').value, 20, 0, 300); }
+    if ($('#c_gap')) { CAL.gap = num($('#c_gap').value, 5, 0, 60); CAL.maxd = num($('#c_max').value, 3, 1, 20); CAL.rest = num($('#c_rest').value, 60, 0, 300); }
   }
   function calSheet() {
     const old = document.querySelector('#ov2 .sh'), top = old ? old.scrollTop : 0, mods = [...new Set(modsIn().concat(...CAL.f.map(f => f.mods)))].sort();
@@ -2411,7 +2411,7 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
     L.forEach(m => { const x = best.res[m.id] || { d: '', t: '', f: '' }; m.d = x.d; m.t = x.t; m.f = x.f; }); orgSave(); orgRender(); const n = L.length - best.left.length;
     if (!best.left.length) { closeSheet2(); toast(n + ' partidos con horario'); return; }
     const noF = [...new Set(best.left.map(m => o.info[m.id].mod))].filter(q => !d.fields.some(f => f.mods.includes(q)));
-    sheet2(`<h3>${best.left.length} partidos no caben</h3><p>${n} partidos ya tienen horario.</p><div class="warn" style="margin:10px 0">${noF.length ? 'No hay ningún campo de ' + noF.map(esc).join(' ni de ') + '.' : 'Añade otro día o campo, amplía las horas o sube el máximo de partidos por equipo y día (ahora ' + d.maxd + ').'}</div><button class="btn" data-o="calopen" data-v="1">Cambiar campos y días</button>${best.left.slice(0, 30).map(m => `<div class="mr"><span><b>${esc(tnm(d, m.h, m.hl))} – ${esc(tnm(d, m.a, m.al))}</b><br><span class="mut">${esc((catOf(m.cat) || {}).n || '')} · ${esc(m.rd)}</span></span></div>`).join('')}`);
+    sheet2(`<h3>${best.left.length} partidos no caben</h3><p>${n} partidos ya tienen horario.</p><div class="warn" style="margin:10px 0">${noF.length ? 'No hay ningún campo de ' + noF.map(esc).join(' ni de ') + '.' : 'Añade otro día o campo, amplía las horas o sube el máximo de partidos por equipo y día (ahora ' + d.maxd + '). También puedes bajar el descanso entre partidos (ahora ' + d.rest + ' min).'}</div><button class="btn" data-o="calopen" data-v="1">Cambiar campos y días</button>${best.left.slice(0, 30).map(m => `<div class="mr"><span><b>${esc(tnm(d, m.h, m.hl))} – ${esc(tnm(d, m.a, m.al))}</b><br><span class="mut">${esc((catOf(m.cat) || {}).n || '')} · ${esc(m.rd)}</span></span></div>`).join('')}`);
   }
   function matchSheet(id, cid) {
     const d = ORG.d, isNew = !id, m = isNew ? { id: rid('m'), cat: cid, ph: calShut('G') ? 'E' : 'G', g: '', rd: '', h: '', a: '', hl: '', al: '', d: '', t: '', f: '', hg: null, ag: null, fin: '', req: '', open: '' } : d.matches.find(x => x.id === id); if (!m) return;
