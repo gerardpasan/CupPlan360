@@ -1,5 +1,16 @@
 [
  {
+  "version": "v43",
+  "fecha": "29/12/2026",
+  "titulo": "Crear un torneo, paso a paso",
+  "cambios": [
+   "La entrada es más clara: el organizador crea el torneo y los demás entran con el enlace que reciben.",
+   "Un asistente de 7 pasos guía al organizador: torneo, imagen, categorías, equipos, partidos, anotadores e invitaciones. Puedes volver atrás o seguir otro día.",
+   "La pestaña «Torneo» muestra qué está hecho y qué falta.",
+   "También hay botón «Atrás» al configurar los minutos de tu equipo."
+  ]
+ },
+ {
   "version": "v42",
   "fecha": "29/12/2026",
   "titulo": "Directo al torneo",
