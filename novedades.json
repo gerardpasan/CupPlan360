@@ -1,5 +1,16 @@
 [
  {
+  "version": "v45",
+  "fecha": "29/12/2026",
+  "titulo": "Fase final y reglas de clasificación",
+  "cambios": [
+   "Organizador: crea la fase final en un paso. Eliges cuántos se clasifican y los cruces se rellenan solos al terminar los grupos y cada ronda.",
+   "Las reglas de la clasificación se configuran en cada torneo o categoría: puntos y orden de los desempates, incluido el de Santa Ponsa Cup.",
+   "Si un empate no se resuelve con las reglas, el organizador decide el orden o lo sortea.",
+   "Cuadro de la fase final en Clasificación, visible para todos."
+  ]
+ },
+ {
   "version": "v44",
   "fecha": "29/12/2026",
   "titulo": "Calendario, alineaciones y seguimiento",
