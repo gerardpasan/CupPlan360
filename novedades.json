@@ -1,5 +1,16 @@
 [
  {
+  "version": "v46",
+  "fecha": "29/12/2026",
+  "titulo": "Una entrada para todos y tu torneo en la pantalla de inicio",
+  "cambios": [
+   "Al abrir la app ya no se asume ningún papel: eliges tu torneo, pegas tu enlace o código, o creas uno.",
+   "Un solo sitio para organizar: «Mi torneo», con su asistente de configuración.",
+   "La casilla de enlace o código reconoce cualquier código, también la clave de organizador, para abrir tu torneo en otro dispositivo.",
+   "Si instalas la app desde un torneo, puede aparecer en tu móvil con el logotipo y el nombre del torneo. El organizador lo decide en Imagen."
+  ]
+ },
+ {
   "version": "v45",
   "fecha": "29/12/2026",
   "titulo": "Fase final y reglas de clasificación",
