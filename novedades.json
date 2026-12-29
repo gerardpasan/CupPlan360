@@ -1,5 +1,13 @@
 [
  {
+  "version": "v42",
+  "fecha": "29/12/2026",
+  "titulo": "Directo al torneo",
+  "cambios": [
+   "Quien entra con un enlace del torneo ve directamente los partidos y resultados, sin el recorrido de bienvenida. Sigue disponible en el pie, en «Recorrido»."
+  ]
+ },
+ {
   "version": "v41",
   "fecha": "27/12/2026",
   "titulo": "Más fácil de usar",
