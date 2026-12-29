@@ -1,5 +1,18 @@
 [
  {
+  "version": "v44",
+  "fecha": "29/12/2026",
+  "titulo": "Calendario, alineaciones y seguimiento",
+  "cambios": [
+   "Organizador: define tus campos y días, y la app reparte los partidos de todas las categorías sin que coincidan. Después puedes cerrar el calendario.",
+   "Nueva pestaña «Seguimiento»: qué alineaciones faltan, qué se está jugando y cómo ha quedado cada partido.",
+   "Varios anotadores por campo, o asignados partido a partido.",
+   "El organizador puede crear la plantilla de un equipo y pedir la alineación de un partido con un enlace directo.",
+   "Entrenadores: la alineación es más sencilla y se guarda como propuesta hasta que la envías. Los minutos y cambios van aparte.",
+   "Anotadores: cada parte empieza en su minuto, con prórroga y tanda de penaltis. Aviso cuando llega una alineación."
+  ]
+ },
+ {
   "version": "v43",
   "fecha": "29/12/2026",
   "titulo": "Crear un torneo, paso a paso",
