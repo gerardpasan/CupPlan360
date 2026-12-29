@@ -1,5 +1,19 @@
 [
  {
+  "version": "v48",
+  "fecha": "29/12/2026",
+  "titulo": "Varios organizadores y registro de cambios",
+  "cambios": [
+   "Un partido terminado, o con el resultado ya puesto, no se puede volver a empezar: ni el entrenador ni el anotador.",
+   "El anotador puede corregir el acta de un partido terminado sin reabrirlo. Solo el organizador puede reabrirlo.",
+   "Invita a otros organizadores, cada uno con su enlace. Tú decides quién puede invitar o borrar el torneo.",
+   "Los resultados solo los cambia el anotador. El organizador puede anotar él mismo un partido.",
+   "Registro de cambios: qué se cambió, quién y cuándo. Si se corrige un resultado, el organizador recibe un aviso en Seguimiento.",
+   "Si dos personas cambian el torneo a la vez, se conservan los cambios de las dos.",
+   "Los cruces de la fase final se guardan solos, sin que el organizador tenga que abrir la app."
+  ]
+ },
+ {
   "version": "v47",
   "fecha": "29/12/2026",
   "titulo": "Tu torneo, igual en todos tus dispositivos",
