@@ -1,5 +1,15 @@
 [
  {
+  "version": "v47",
+  "fecha": "29/12/2026",
+  "titulo": "Tu torneo, igual en todos tus dispositivos",
+  "cambios": [
+   "Al abrir tu torneo se carga siempre la última versión guardada en la nube.",
+   "Si lo cambias en dos dispositivos, la app te avisa antes de sustituir nada.",
+   "En la entrada ves qué torneo está guardado en ese dispositivo y puedes abrir otro con su clave."
+  ]
+ },
+ {
   "version": "v46",
   "fecha": "29/12/2026",
   "titulo": "Una entrada para todos y tu torneo en la pantalla de inicio",
