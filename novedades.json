@@ -1,5 +1,19 @@
 [
  {
+  "version": "v49",
+  "fecha": "30/12/2026",
+  "titulo": "Más fácil de usar, avisos en el móvil y cada torneo como app aparte",
+  "cambios": [
+   "Entrada más clara: primero sale tu torneo y se entra con un toque. El asistente ya no aparece si el torneo está creado.",
+   "Seguimiento tiene tres botones: Partidos, Resultados y Clasificación, con todas las categorías y grupos a un toque.",
+   "Pensada para torneos grandes: buscador de equipos, categorías plegadas y filtro de equipos sin plantilla.",
+   "Familias: busca tu equipo y la app lo recuerda. Los días ya jugados quedan plegados.",
+   "El anotador vuelve directo a sus partidos al abrir la app.",
+   "Avisos con la app cerrada para organizadores, anotadores, entrenadores y familias. Cada uno elige cuáles recibe.",
+   "Cada torneo, el tuyo o uno al que te inviten, se puede instalar como una app aparte, aunque ya tengas CupPlan360."
+  ]
+ },
+ {
   "version": "v48",
   "fecha": "29/12/2026",
   "titulo": "Varios organizadores y registro de cambios",

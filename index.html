@@ -62,7 +62,7 @@ textarea{min-height:110px}label{display:block;font-size:11.5px;color:var(--mut);
 .mr .sc{font-weight:800;color:var(--yel);white-space:nowrap}
 .tb{width:100%;border-collapse:collapse;font-size:13px}.tb th{color:var(--mut);font-size:10.5px;font-weight:600;padding:4px}.tb td{padding:7px 4px;text-align:center}.tb td:nth-child(2),.tb th:nth-child(2){text-align:left}
 .tb.st{table-layout:fixed}.tb.st th,.tb.st td{padding-left:1px;padding-right:1px;width:25px}.tb.st th:first-child,.tb.st td:first-child{width:20px}.tb.st th:nth-child(2),.tb.st td:nth-child(2){width:auto;padding-left:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tb.st th:nth-last-child(-n+2),.tb.st td:nth-last-child(-n+2){width:30px}
-@media(max-width:359px){.tb.t10 th:nth-child(n+4):nth-child(-n+6),.tb.t10 td:nth-child(n+4):nth-child(-n+6){display:none}}@media(max-width:899px){#tabs [data-v=cats].big{display:none}#tabs:has(button:nth-child(6)) button{font-size:10px}}
+@media(max-width:359px){.tb.t10 th:nth-child(n+4):nth-child(-n+6),.tb.t10 td:nth-child(n+4):nth-child(-n+6){display:none}}@media(max-width:899px){#tabs [data-v=cats]{display:none}#tabs:has([data-v=cats].a) [data-v=brand]{color:var(--yel)}#tabs:has(button:nth-child(6)) button{font-size:10px}}
 .tb tr.me td{background:var(--yel);color:var(--on);font-weight:800}.tb tr.q td:first-child{box-shadow:inset 3px 0 #34d399}
 .ov{position:fixed;inset:0 0 calc(57px + env(safe-area-inset-bottom)) 0;z-index:50;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center}
 .sh{background:var(--card);border-top:2px solid var(--yel);border-radius:22px 22px 0 0;width:100%;max-width:680px;max-height:100%;overflow-y:auto;padding:0 14px 24px;-webkit-overflow-scrolling:touch}
@@ -135,11 +135,11 @@ body:has(#wiz) #tabs{display:none}
 .lrow{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--yel);border-radius:14px;padding:8px 10px;max-width:640px;margin:0 auto}.lrow .lclk{color:var(--yel);font-size:20px}
 body.lv{padding-bottom:150px}
 #ov2 .ov{z-index:60}
-details summary{padding:6px 0}
+details summary{padding:6px 0}.fold>summary{cursor:pointer;font-weight:800;font-size:13px;color:var(--yel);padding:4px 0}.fold[open]>summary{margin-bottom:6px}.fold .mut{font-weight:400}.hs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin-top:10px}.hs .chip{flex:none}.seg{display:flex;gap:6px}.seg button{flex:1;padding:11px 4px;border-radius:12px;background:var(--c2);border:1px solid var(--l2);font-size:13px;font-weight:700}.seg button.a{background:var(--yel);color:var(--on)}
 .x{float:right;background:none;border:0;color:var(--mut);font-size:22px;min-width:40px;min-height:40px}
 </style>
 <script src="uso360.js" data-app="cupplan360" defer></script>
-<script src="aviso360.js" data-app="cupplan360" data-nombre="CupPlan360" data-version="v48" defer></script>
+<script src="aviso360.js" data-app="cupplan360" data-nombre="CupPlan360" data-version="v49" defer></script>
 <script src="privacidad360.js" data-app="cupplan360" data-nombre="CupPlan360" data-resumen="Lo que preparas como entrenador se guarda en tu dispositivo. Si organizas un torneo online, los equipos, las plantillas (nombre y dorsal de cada jugador), los partidos, las alineaciones y las actas se guardan en Supabase, en la Unión Europea. El enlace público muestra el calendario, los resultados, la clasificación y los goles, tarjetas y MVP con nombre y dorsal; el organizador puede ocultar los nombres. Para frenar abusos se guarda una huella temporal de la conexión, nunca la dirección IP. No se piden DNI, fechas de nacimiento ni teléfonos. Un torneo se borra del servidor cuando pasa 12 meses sin ningún cambio; antes puedes exportarlo." defer></script>
 </head>
 <body>
@@ -178,8 +178,10 @@ details summary{padding:6px 0}
 <script>
 'use strict';
 const SHIELD = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAA3f0lEQVR4Xu2dB5wkdZn3v1XV1WHyzOYcWBYEFBBQAfHAdChwcq+Cr54Bs57pjCiYuCOInnec+qp4KnpnBLMIeiogiLjgkm7ZhQU2592Z3Qnd093VVfV+nqeqZpthQndPz+yE+u2nPzvT06HC8/v/n/xAjBgxYsSIESNGjBgxZhKM6GR9//DPMWJMdxgGvpxjouxELR7BZP10P/UYMZAFv2QYePG1iDGjoSqQ72NzN0vJkqGNIiXMGX1VYkxPJPAokCCNS5IdxklkAxVIhL+F/2Quy8mSxSYRWwQxpg1kmZdHCZdm0tj0kuVDwG0BAfppoIPVtLEIJ7QMZA9QMyFGjCkOEX6R5QLQoueSpYc2+SEgQAMOBXrZh0eWfkx9PrSTY8SY4oh8nS4OLhkyZPGVDiEBTAwMEti67tv4qgINuEhjxJgWkF3A0uXdCpWiMjeoiL48RPDlnxXvADGmCSIVSOQ6kvEwAHA4DiDsiB6C8p9jxJjqKJfvMts2dnfGmNGICRBjRiMmQIwZjZgAMaYm6uSjLE+Gqwl+HCyLcSQQyp0xRiKMmQCuKyl1YzyKGDGqhRDAgITlYY5B/MZGADmAVh/MeBuIcQQgYpfXHJ+aUTsBTHAck+3bkvSXTGwDvJgHMcYbhsRrfUq+QcKARW0FGtMutWb2V00A0flLnoHd6LNtf5J3ff5YntzaRKbVwZXyAnmMYUuKEWNE+JCwffr7ErSnXT773o286MyDuD0GhudjSpJDFaiaAALfFxr69DsmG7c2sfXxFugoQEm2gZgAMcYZSQ96bFoaXA5KRr8VJi7XoIHURIAItgktLQ5me4FMm0PJNfBjAsQYZySSHnnLpyntkba9gbT9WhSPMRFA1CHHB881VPgdIUANLIwRoyqI59E1KbneUxb9WkRvTAQI9KHgIYIfPWLEGE/oIhvJ3Ri/KI4Ex5jRiAkQY0YjJkCMGY2YADFmNGICxJjRiAkQY0YjJkCMGY2YADFmNGICxJjRiAkQY0YjJkCMGY2YADFmNGICxJjRiAkQY0YjJkCMGY2YADFmNGICxJjRiAkQY0YjJkCMGY2x1wTPEGjHgcFtB6QOeoac/3RFTIAhoFM1TV97TgaF/gaeNv2SJ8I36It8TBPMsDWkdMbz5DV1RMKqL8X0fMLeTnEHj/IZYTEwQ4EulQz8XAJPGn2JPNseiYxL2naxLF+fkhYw/UUTr9/Cc0JNUnrUpDwVWiHCmFtFShe+7mT9mo0Z0sdVBsV5YPtYCU/PT451ppIh3gFkNmC0guctvIKJ1epw4gndnH5sN88+qo/V83PMaXNoaSiRTAQEyDsG3dkEew4leXRnI/c/0cxfHm1h3ZZGSr0JyHhYKbcm4ZKW375nkEm5vO9VT5JJe9pwrNa9RYhYcEwOZRPs7EqxZW+aJ/dk6D9og3T5y7hYtqf9neq730x+zGgCiECZlo/bb0HJ5LjVPbz+RXu58Hn7OXZpDjLhDXRBH6IGlalAC80iz7BynGMd0hd6fQYPbmripj/N4Xu3zWP7tsZAuJKetpGvCh5kUh6ffeMmaJctpw4tJ8PerX4/bDuQZs3GFn5xz2xu/stsejqT0FjS61FvNW4yY8YSQFZ9udFut80Jx/Twsdds5aKz9pFskeUSKIr6EQitrMj6GLQ+yl4QNQOTV4p69Oxn9PLsE3v56Ku38a3fLORzP1rCvj0ZrBYHz69O1ZDP3t9t004JvxQcw5gQanSW6bNsQZ5ly/Jc/JJ9bN2W5ku/WMyXf76YQn8Cq6FUPWGnKGakG1QEVdQd2zO44u1PcO9X/so/vHwvScOndMjA0xniMnzB14cIjNgHA0QICSHPyd/0NZav9PD6Df2M9kyJD71uGw9cfx+vP28nbp8dqDFVzlKIjqEu/5vB8epxFsHtNbSr8rJ5ef71/U9w9xfXctLRPbg9tp7PTMCMI4DcWLcvwcoF/dz+b/fzqbdvIWN6uN3B+i6CVuvEEVWpQkL4LkqEhe1F/uvTG/jqh9djyw7gmAM2x5GCHqeBkkGJ60DpoMEpz+jlri/ez8vO3DdjSDCjCKDC35vgtOO6uetLaznzpG5KXUFH68i7Uy/ILqHeIBGuHoN3XryLm69+kKakp16jyPCeDNBjTcjCYNCUdPnZles4/dldulAISaYzZgwBopX/lOO6+e3nH2RhR5FSr6E3fsy69QiQlVZUD6fL4KVnHuRXVz5EStSLklHX7w18+8M/KoFeo4JByvb44aXraWsv4pfMuh7nZMOMIIAavHmLxQv6+eWVD9PeVMLtN6oKMolwuWI0h49qDVo74eMcNDj79EPc8OH1eAVLbYh6wTDBSAzzkAESwrkK2tcLCUpZg6Ur83zyHzbj5ep7nJMN054AGrD1DBW273/sERYuKFLqNyoy8sqFxrDBavCxGoOHmfJV6HRKZoXR34gErzlvH+9+1bb66dkG5PMmB7sTHOpJ6P/RQ37P9ZsYyWCgoZJB3KEjwEr4eH3w9nN3s3BpDrdg1mwXTXZMezeo+vm7bT76xk2c9bxA5xe1ZzSIYFtJn0SDD/2we3+SnZ0psnlLd5S5LQ7L5+VJtXkaI/ByotKMrk6JOuRmDa598yZ+fd8stu5swEy6uqPUAlnVRbD/48eLufbbR2G1FnWXKkdT2mXFnDznPaeTd16wk5YmFz8vHqmhv1He7ToGTbNcLn7+Pq77/grMdFEDZdMN05oAsuqL6rNsRZZPvXYrXm9lK78IkNXic2CfzbdvWsBP/zyHddsa6M0lQNIeDB877bJkVoFzTjzEW87dxekn9ejITq8knqDhxUTtDQca212ufsMmXnvFszBlyqEE2mqFAbm8xcFuW49NJqiU4+DBJNt3NHDnX2bzX79fwC1XPcSSeXm8YrAzDgWNRrtw3mmdXHfT0iAXahpiWqtAssL5BZPLLt5KY4erwjmawev6BlaTz3dvnceJ73gOH/nSau55uC0QfokHpEuYKU9zgTbtauCbP1/MGe8/lbddeyx9RQszJbk1o6gY4h3qg4v+Zj/PPP4QrujZY7wT4q0xEr6qWfJ/+cNMehrcSs4u8MiGVt70b8eMKsoa93DgmcuyNLUV8aapMTzGyz55Id4XN2+xZEWW171wL35f4OocCSr8jT6f/MYKXv+ZZ7KrK0mizcFsKGGE7xVVRXJrhEgiWIlWR///xo+X8OKPnERnj6369mjJZaJOJBp93nnubt1VRH0aC0byAsnxyq5WdEystgK3rZ3F/RuaMTP+09SlAageBLNbHJbMkqhZfb1WkwXTlwDiv85bvP7svTR0uLjidhzhqqvO3+Tzhe8v5sqvryIh0y+TvurYQ2VLajQ19KzI//bsAmse6ODVVx+nf5NBzjJPudxzVP6zwM0ZXPi8AzTNLuAWJ8bdqFHsosnaJ5s1F3g4osq10vhIyqejuRQQYBqmyk1bAohAm40lLjpzn+b1jBTdVZ2/0ee+B5v56PVHq/DLbjCaKlMOxzGxO4r84a65fOVni7Dn+iQyvpJqqEei2ceyfRYeXeDcU7qUrPV0i44EEfrurDVqeqnOg7bAlrTpaYppaQSLsEta8+qVfZywIqvJbSNFXoP0Y/jwDUfhORZG2sGvweMhu4XZVOLy763kjg1takSOZHOIOiUkeESyRlNezZ6gaiHH1NrojlrOpmqZC47URUxTTE8CSOCraHLGMT0kmnxNRRiusipa/e95oIU7H+jQXaPq1OUQGom1fHr6EvzktwtGFxmRK1lcUx4y/Xw0u6Ee0GNMepxyVC+M4BQQNU6IIp6irl4JgkgS3fQjwrQkQIRTVvVWsM1LHjPc+Ke5IAGftDs2f7cYyJJQ1ywJ/BUgLH4Za/WYBvyitO1Bchr8LUh8K3ameOHz92natmSuDpvrI9fFhn37bbZ3pgICjM1On5SYlgRQYUr4rF6U0xV2JDVE04P74a71rfqesQqiQNMmagxs1QrZyfySEagrg9Q31eVLhkZ0j3tGN9/6wGOjfo2oZ+IEeGhzE30Hk5iZ0oSpaBOJaUcA1So8AyPtsqBd3HfDE0AEVfJnug7ZbNqT0dpfFZapBh8a0i7trY4W3jwtEpxyWTE3jASfv5OW5iASPGJGqlwbE36+ZrZWy0mcwhtLsG6SYtoRIPBfG2QyLm2NpWAHGMZ9J8Iu6sreQzbdOUu3+anm6VPbJgvvv2AHb//bXYFBX6aqyO9Sx9zQ5EIafa2nwj+8RMr7ZfXv2mNreSeZ0vDxgimO6UcA1UHAtjzSSS8wMoeByokJvfmE5uhL9HRK6rk+pNMe6cwwJyu8ls0wH+j8o0WdxQkg+UX//l+L6dyd0SYBtToGJjumJwFCg3C0Gx1B/f1T3MDTDM8RziEq0BkNmlzX7PO/6xr5wk1L1StWabbrVMT0DISJHegZmq8zkucu0valAGSqezkGe4EG1y9XAumHJNmvB7psLr7qBPqlW8Y09f5EmLYEKJQMsv2SuTnCwhgGeiTUnxZfvNgEU9AGHitkB4zSqnfsT3HupSfy6KYmrIagr9F0xrQjgHp2TJ9i3qJTAziiGgx9E1XYXZjfVmRem/RBGTlfaLogymOKinnMdFAsc+vdszjzPaewdkMrllTN1RANn2qYljaA5NS4hQRb96U5zepVO3gopqvLtGSQavE4cUWWbVuaMKWb2xR0hVbUirGsL5BkrJKUZqaw7olGPv+jpfzX/yzQHXOmCL9gWhIgWNkN/ndrE68y9o9oHErgy7Tg/FM7+eUf5g23WVSFSI3S3WiUd9bF9pZzyEiZ5ijGvKwE0q6l32DrjjR3b2jlp3fP4db7Oij22hhNJXUZz4SVP8K0JIC6Mi2fNRubNd9lpExQTQXoh78/Yz+Xzs/T3W2PyR2qfvgoeWyQT344jMX9qhHbtM8f17Zxx9pZQSrHIG+okDzvmBzss9l5IMWmvWkN/BWlgkzQUAoCaNobdDTKTi9MSwKoCpNyuXdjM137E3S0Dd9aUATWLRrMXuDwwVds55NfXY3dUcApVW8eBX2HbF5yxn6uefsmzfcfKdoqniq70eea/17Kj38/P1A9qjQ6Rdhl5b/lrx187svHgNgyw+nuUXdoSW+2PawwX0lbRM4AfX8oTEsCyA4g3Y4P7stw28PtvPKl+7UF4HAZodoQNmvw4Vdv5+f3zGbtunbsFqeqNGARdOn6lm4s8cV3Ps6xx+a0RnhYN4OmWwa3ZOPujBrrNatDPjRlXBJtRX2IR2c4DPQOIijWmemofpmbSvDhO7fPx5BVcoR7rX+STIGkx48/+QhLF+Vwuu2gvrYCGdEOcKVgVsD1H9jAsUfntBGWlzd0Fxjq4WQNTZi7a20bDz/WorlLY3E5yntF8Ed7iNBX29NoOmPaEkButNFY4rf3zmLDYw0YI9W/hj09JUdm+aI8t33hfk474RBOVxLfCdIHoia52k8z/D3aUUo9NhnT54ZPrOMN5+3VprNCHtkVotcP/l97c9o+N/xhHhTNad+CcLJi2hJAhdrycbIJrvrJMm1sNZqOoRmPOThqYZ47r7ufK9+9kcVzCrjZBKVDtur30i9TOj2L0JdklzDg71+4l7985T4uOX+PCv9o/TRltRbDdeumND+6Y54Sdabq4Eca09IGiKB1wU0lfvC7Bbz7ZTs5/eQebQA7UncIJUEe0pbH5W/aynsu2MHtD7Zzz4ZWntyb1qkw8v4lHUVOXtnLC08+yLGrgroDsTNG6zwhEK9MIgWf+eFyct3JAQ9MjInHtCaAQCqhXBfe9ZVjuPdLa7Xtn/bpH0G3FxLIa7xug9YGlwtfdIALX3wgaF4VWaoSYZbPKKIGtPyhEuHXTMtmnzvXtPGdWxfOqKDTZMS0VoHUtpWODw0uD61r5UNfO0o7NEi7ktEgBNHe+dK0rdfQaTHS0lBaIKpRGz7nFQJXZyWZp4HL0qf7YII3/fuxSiZ/jP2AYowN054ASgJZdVscvnzTMr78w0XYHX6QKVoBlAhlRnC5YRsM06jMeanBKcvQKqvXXnMcmzY3YWbG5vmJMXbMCAIoCaQFSUOJ937xGL7x4wVKAnUJTkDLG7VF7KDK6g3XPINb7pwb9B6qkIQxxg8zhgASABLNR/p6vu3zx3HNN5apOmQmg1Tg8YC2Vy8FTbd6ixav/OQJ/PevF2k7xfH6zhjVYcYQQKBRUCFBxuWyrx7Nqz95vM75TbQFaozmwlSm0YyIaK6A9OJPdPg8sLGJs973bH562/xY+CcZZhQBIhKIG1LqXG/8/QJOeedpfOOnCykZBlY4QEKIEERMRw0dBJ9Z1idUA3A2SqrufIIrrl/OGe89hYceb9HvjFf+yYVp7wYdDtoMt8VhV1eKt332OL76q4W8+xU7NSu0fXYpeFtRutwGO0NEnnJo2WEYcJP8etMOGLNrd4rv3zGPr/xiEZs3N0JTSTtM16Lza56/9PwZxnUb/H30btQxhsaMJUCk8hi2p0Uw9z/WyluubuOTi3O87NQuXnpKJ6cd3cfS2XkdjaR+//L9UvuRBzlExazJll1p/vJYC7feN4v/WdtO1760tjy02pwBIa4WQrDmjJBHjImhJ8UnXR+ktWhIvhjVYUYTIFrV1UuTkWIQ2LU/xTd/tphv/mIR6VaHFfPyOgpp0awC7U0OaVsS5HxyBYsDPTY7OlNs3ptm2740Tk+YX592Vd3xa0wzVjvE9OnJWbz4UycFOUdl2aPliJp7CQGRlIoKYhwxDmPGEyBClIlp2D5WylHByhcsNmxqYsPGlqC/0OBSSc2vl7wGaURUll/v1yG/XroZlgzu+mvHyIZIEIQG2QEmqMHudEJMgEGIPDgC6RpnWJ6mKg+XOhHk1wfeo7qvvhKEk+52FUCOoR59TWcaYgKMABXuEfuqjD/qTqoYT8GMc4PGiFGOmAAzAdo2rsITrea10wC1q0Bi/xkEHooKux/UHYNvah2iuFVjKMEa6jii3oWCiVLWo0BFSQIF4lkSoyK8WYOPUf4WDDYILoG8TkfEDHEyQ9WXBvri+CKczhm5oCVbVw4zQqUcL0ftBBAvhQdFmW6oxmIwWHk4d11dUX5jy29YQhL5w5yHiYAKzBBfJHclEqhIKIpSMRM2CrLNkYuU6wH5/ryMsPcxWiQ0beLL732OVPuERAi/SK5nrhRkqzbLsG0Dv1c65fmQGTRKMnqtnEsi7DvpepCyIGmNL7nDWW7a4Cvh6SSf8vlltfCvdgIITHALFn6fjdXuaLGJjPusiYqVQm5sQSa3eRjtKYzWZHDDugv4Bwt6o/VmjPcqK7IsN1wegxKIfBGmXgcaRNBMPd7M61eTWNWKX/Lo/++NuJt7g+OsR/LRYIiQ9pewVraQfuVKrKVNGHZAAOehTvI/2YSfLaH1nIJ8Cfs5c0mdvwxzdhrDNPA68+Rv3orzl70BYaI4RL5E4lmzSJ4xD3NWGt/z8bb3Ubh9F96ubECY8br2Eg2X/KqEh5NP4kgttRx/qLZNyA6gbbYNT8cKLZ1b4JILd3LdDSvo3JsiOauAkfIoCQmiA6snRPhzJcwlTaQvXE7iGe0YjWHwqb+E8+hBCj/bjLu1DxrCGyEHHFk66ssvWyfk86KrVr6TCKIEn8HbvSYSGdBTJHn+KjIXrcTvcYLPCd/jZR2c+w9Q+MUWfEdKy3wVfvvUOfhFj/xPNwdCEr1n8HfohIrwwKLj0JyLsuei10SCGZ2bnG/BxVreTNOnT8WUBUIgC4OQYnWr/q3v6vuD78+52KfPo+mjJ4U6reyiPubcDE3HtdP3rw/h/Gk3NCeV1KkLl9PwpmMP31/5/tPnk3rJYvqufZDShoPjQwK5JLY0J4D+zhRp3+DC83Zx0nG92thM7p+Qo1rUtANIK0GvADJ650OXbGPJgjxXfvUontjaiD3bwU65SgKVtVpoORRC4U+cPJumDz4LoyW8sarTSs6OTWp+A8lT5uhNKz3YCU0J6HeDHUMgK1kyUpMIVumof2FDSKQeqXEMdWBZzURliAgh35UJr3K4A+hxyMokhEtJQTGYBRf7uHYSK5r1WPTtBRc/6ygBBlbI6NoM/g45Rj02EVwjILOoI/3hc/J3UaPkfdFIGNmJZEcRlDzSf78Ca04av8/BWX8Qb0cW+/kLMPIu9kmzsU+ZjXPXHmiyyVx8lN4oWfWLd+7GaEyQ+puFGPK316+m9FCnHrt1TKv+7vcH6pLsIrKzqOrUkiTz1mfQd/ka/EjVqwfC9SohKSsGFA+k6Wh0eN9bnuTdr93B7FQJry/gdy2ydpgAVVr/ZkLUH0gZPm/8uz0sW9DPFV9exR33zcJqkY5nDk7RCuyCsfqa5CYXXcz5DTS+/5mQTuAXXdwneijeu0+3bPuMeVhLm/WmNX7wWfReuka35MQpc7CP79DlWbb/0vqDSgIjYZJ85QrMRltVg8Jvt+vtSl28CiNt4fUUKdy2k+SLF5NY3YbvuDgPHqB0/4FghRNIFpqs8JZB8a/7cNd1YczOkDxzPkbOxH7OPOxnz8a5bWewa8gdjFZxud4i1DLC6CWLSRzdqoLj3LsPd2eW1CtXYlgG7p5+ir/fobte6qz5qlKVNvVQeqSL1AXLMedl9FiLf9qNJzufHFvawkhZuDtz+rfs/3sE/7FDZByP9IUrlCDm/MZgR3jWLMwFDXp9ZGcqfO9xPVbvQB77pFn4eQ+jLYnfmScppFBJg8Kf9pD/zmOqhso9kXuTWN5M4pmzcNbsBdmZx6oKhUZvQib9lCyKnTarlmW5/B1P8pqX7yXl+Lh9QW/XqqDXPtwY9T8LDw83bKMsA2FHh2gCFkGDpyKcfWo3i69Yz1XXr+QHtyygUEqSbHEoiT4pvTLHshOI8PS6pF66GLM9pauo80An2c89CIVgDljhf7bT+NGTsBY2YmQS2GfOp/CtDdgnztJVS1Z6/+sbKD3QGewCCYP0/1mBNa8R72CBwm07gk3ioqMwO1K4u3P63uQZ81XPFWFN/91y8j/fQv93Nx6uqpeblDL1eIo/ejywR7IOmVev0m1ZSOkMtSLKlp22aPzAs1Q1wgl+T710Cc79+0meNlftG+ev+yn+aivm/AyZS45VoSo9dgjfWaHHp7q8CemXLaXvcw9SerhTSZD98jolmy8Gas7FmJfBnJUKdjzbxNubC279wgbdvbxDRYpr9mKuasVc2qjfm79pky48qv402yRWtug5iVpX+OUWvIN52J3VhSJSi6zVbTj37BldfkZDqO/bSRc3Z+N2Jzj7tE4+/Z4nOPu0btxug2K/gS25WaN9VoRolxBJ94PhWQEBCiRIk6AUPl0Fo2zR+R2D4j6TVYv7+cLHHmP54hxf/O5yug6k1S7wkmO0C0SAmmwSJ3QEK67nk//xk8HPbSn9XVbxvmsewBAVJVK9ZHXPlfAPFQMCyM2MrpZ47Xod/HQRX9SekPTys+eLPmlgP28e7o6sXiJZ6USVSr9qJe7WXoo/3xwYuAKdNmkEakmDrQRSz4hlBgbx4Dskv4th/JpVanz6XQUlpbuzT4U+efp8fBEuOcZsaF+UfPzuIn6/gykkFy/chkOYc9KBp6choUTvvXxNcD3kmsnzaYsGWaGXN2EtaFThLd61G+eBA6oymSLcsqrnSqTPX0bqnEXqCfJLgXGb/fp63EcPHXY4yOn2ObqzyE4sB+Lt6w/O1zSwZqfG7uEa0Pd9it1JUo7B61+xk8vfsYlVy/pxOkUjADsdCv9oC3YkD/J/EV+HBSYD2T+sAqWwSWPQg4tPgpQ0j6yMWglbWgP6FA8YdLSU+Njbt7BscT9XXR/aBbPGYBeIsHgeRmMyMOhkhT2Ux9ufD3TuyMctAig3XnRneU/kII5+1oswSBIjv3i5M1n934FOX/jN9mC1BzJvOIbUCxYo0ZLnLKT4663BaiqrbLZE6pyF2Me2YbSlsJY1Dwiv88D+0D0YXksxWcSDNTejBFPyJU36v/s4xd9tVxWq8T0nkFjZHBYbhMccnYdYgfkSfV9cR+nBAySeO5fGfzxBj0t2P3NhE97WHsjYwbWxTZLPnacruAru/n7yP3wisI00kCPdgX11JqRfdRT+oQJed1FVQ+uoFhr/6Vn0fuQePVf1eglEdZPPDsmv7tVICMUOqaSf5FCI9P2kh4lxWN9/0xbe+7rtdDSWdKE1RUDT0YpVgYzKYYtUO7i06WKfIhd8mynnRZ4dZPkBDj20k9GXFnArsgvU7y4WOrodFbsNEjm45BV7+M8r1nH2qZ04B2y8/oQax9IVYaTJjcNemMGzP5+274VBG1n55AaNVuw+wr5pWCZer0P/jU8Eq253kf4fPo4nRp/vY81r0B1Jv0fOp+RhrWwl+dIlqvOLEen1Oap7ezuzT3WV6tLtYc5r0NcZtoX7RDeFX2wO6paf6CZfvruUI1zRSxu7Vc3wLQPnzt2UnuxWnV/IazaK9ys4piBQ46pqU1rfpQuEfG/zFadhLWsK1JuynUJ2hp4P/pnej/6F4tr9gTdpQYOek+5kkcNAzrnccyUkiuBUIpFDINT3RaMwXIvivhSrFmf5wsc26ILaYZd0gU2YHgkZ7BHK3aiQY3VUoh3adN336OK39PBwsAPchMlF9PBNruJEdtLBZcxmPgco6httEgPuupEgOps4J1K+DmDwHOPpdoFTg10gJ6qrrKO6uviezfYk1qJGXQEjFUhWNFFTZJfw5UY5Hp4Ec6J7Ux7VlFU+cnsOBbm54umQlS0KBOU9XXlV8OX90a4hK0jKUiFzH+lSYfe68jgPdeHv7wcRSBGecsg52dIiJXDRCtn0+ESIRR/vKaruHhmcT4HsIOJJEnVLBE8e8ns5oWUHa0sGt63gkv0Pvdek/36lql3G/Aa1NXIPdwbXSKeEQOHmrXi7A9ugcMs2tUN0lRTC95eC3XVWWndHOWfZUUT1MVtS4fUw8A4VRr62Q6ESfT9nYCdDV+doi1sEXZxwcSnRTIpGcirp27jWuICd/o1YCeNiXPmBt9DHxXyFD7CXNq5kPkfTSSEkgV0RCQZY7FMq1tEuEGET3/pDnSSO68DPl0i/ZhXZbX2B/ix+60WNNH38ZMw5Gd3Oc995jIJ4fKKL5fokVrdSkItzII95yhzMtlRgJA6CBKuMWWkSx7TpCqsrxTmLMDuCwI/eeCFItJslTfUQFcWDImqaCHgozE+/WUEcQVQfFWTTIHFUa+DN2d6nwmifPDsQ/uFudBQ/iFbBAZJLNF6GBls0X36K2gelzb30/ctfYW+/2hiBL9HFEDslaeHuyClJRKCtFS2UZOWXXU52CIE6AMSQLuHu6MNa0awESJ61gPz3H9cFIfn8+YHQW+Bu7qnO4TGavn9AdsxgYVXNqhLhjzyaRVXiS8xBZud0cYhryfJV4wJ65RSFr4ENcDEefyXBP+IbZ3CjfzedwFXM4rn0UCKHQ4KEKmaj7XADelwd7QK5CelAJ0++YIGqIBJYar7qOTgPdurOI+5OEWjxyIgbsXjHLnXFicGqq2bOwT5tLo2feLaqJcnnLwiMPyHAEOckJ9rwzuMpLG9WYzb1t4vViBZ/t7pS+8LRMxqoEk+QBW1JkLiAqEaqz0TJK2GQLHyt7hI7DqmBrbp+s03jpSdTvG2nuiRTL16sKofGFsqPbbhtP3pevk6DdA5+XxFD3JIrm2n6yEl6HeznzVcfvhjautInDNwtPerxEhdm5pUrsJY0BiQUQ1zON2mpyiU7TvHPe9UVKscmcQZxSojbWXZjIZ6oirJIVRThrkbfT1Wh70eLQYESNh4dpHDYSh9X80u+bfwzRf8WUnwGR8RCCaBpUKdS4noSvo9tGPzBv4s9dHANTZynHyokiBSiSlgY2QUysVHsgobALli+sCxe0GpgN1QQL1CVwVQDLfuFh2n88Ilq8FlLmnTVUohHyDRwd2XJ/ttDmhohgiUrs/NwJ/apc3XVTZ4u3ZhtvD05vZFmSxAHeApk8RV9v8mm4W3H6d9l19H4wO4c+V9uCW6yto2LIs2hWhXq1E+DvE4N9VD1Kbr03/gkzR8/GSMBiaVNJN55nAqcuzcXqEdC0HJjXt4fxRPKUfbZwa7k62c3rWwNXMKnzVWDW1U6cYHuyanbWNW7bElTI4QkYsCnXr4sYGvRU49a/hdbAsJ3pDVGIS7P9LlLVSUVN+xA6wzbJPeNDRovGDUGUIF/X/V9y9N406iLboRgZ/QpUVJPTytJ8jzIIT7OGfyW27H8i0hyPEXj5cGnDniBNJ76Dhx/Fwl/HUnjBB7xf8+7mM1ltPNmLNL0UMDAxsKsiAT1tAtkNc0kcJ/spveyNaTOXYL9rNmYrUHylnguSv/bRf7WrYFaFOnurk/2uofJvOZoEse3q4HrbtlH/uYtZP5hNYbVGOi2katMK8FM1cNz/7lBA0fWvEzAsfUH6f/2Y+pJEbVHSKFpELLal7tYh4C6Y2VlFqLKo8GmtHYffZ97QGMGkoMjrymt61J7ouF1q/VTBtyo4gaV7xL1SdSvMp3/KZ8dJrCVHu6i91P3kb5gmaozqrM7HiUxsn+yGW9Pf+BFy1g4d++hr/QAqZctVbVJdhGvx9HgWuHWbYG9IeeYMMhdv153UCGUKZ4l8Uof6NfXOffsPZyCMhzGU98X775DiQZMWrHo5Xd0cqlxNg/44tlci8EJwcpfzpmnQW2Ck0gYqyn4v6OVuXyABv5JOdVFQd2kQoNoax8N4c0Su8DDIDnLoyub4EvfXRLEC7J2EC8Q8o6WRyQrowiQGKSZxEAukApKTjIdE8ENi6KQUcRVtnPRzyUrUuICIuiisugPQUxAVvyWzz0Psz2Nuz9Hz/v/rEuKuaAxMKpFbZDPk9VfXIcSUJOHvEr0+cHGaBlk94jSNnTHUZ05zMJMW2oDyHP6HWaQWqD3SVQLcVkmjOAzBEIG+YzIQzrcZ8s1ku9pTgbH6niB21V2lvIkPvmc0C2qmaOha1ftHFHDIpsj0sHlWoshrB6n0PUsdoKkk4yU3CdaQSIYNlLssdW//5qX736qf7+EenlU3x9N3Y4QeXo8HFqwSeGS5/sc5ArjLDb5PknW4hunEua1HMawzkD/05g8F9s4j4L/LdKcyJtp4TJ8FnFIzQtTPUSVkiAUNK8UtCJMtvgUbIMf3DLvKfECEhXkEamRE7o9I0GP0gyGykuPXl8eM5AnI192eLElADRAgH05ei+7NwhERd8hxAoUxuAKqp4fXkz907CX87CqIChPwpOf5fOF1IKQULqSh9csSK0uqyOQryl3Q5Z38Br82QKxc6JhyRK8G+oaldcDyHdFqtZw9QDyfBThHql2oEw+Bvz7nakgn+d1Zf79ztC/Ly7OamQqEH6J7bqq8qToI8s32MHVxsvZ728kxdHa92zIqNawyXDGFRoQLfr/S5L1ODybr3EPO2jjWuZyLJ0U1VEqxrEMWK+ErfWyC9ToC79wwB05QqFJ9Pry18qTkf9aBCryX8tNjfT46OaXJ9CVn6imxoYEGO38y4Nt5a8t/47yG1/uW4/Us+i5wd812mdHxznSNYqOo5LrGb22/HiGW/nHU98XiMojwi2eHpP9dHM1j/MN42L61Ng9Gkc05LJF/ykYMU1Ngq4cr9uGJZqAcTq/pIt3kOOPtJOkAUMPQAyPShPeyuwCrx/EzSV5RP95xXouecVOEjlTw9+2ZP9V0uxpOM/IUBj82jLvSbTaiuohqlJQGFIm3MMJeKXfP/i7BmO0Y4vIMdRxjPbZ1ayog49jJIz22oF77WogVAKiEhiVAKk4RCRgKg4SCaBKIHXURSRCdF9kARZrVITfYROdfJif82UuIit2LC+jOJLwRxtsRfD/GqRKGCdQ9O9kNe1cSYZXksMgi4MVhsyG5dog1NMuGCtC3Vb0ZMlrF8+J5PQXf78zMFqF3KOt8DGeivHS9yNPT2DsGjSTIMcaeviEcQa/V/9+GJ/XBXwUjKC0Ph3+p0lwEaaS4Gbms4TLaeVN9NFILwUsVYgkt7RyiApcD7ugHpDLJYa0qhxhHn5VVyhGJHLjpu9LTo+LQyMmjVj081v28RHjHNbpIi04Fck/HlX4q9oBIqiHqImE8XIK/p9oppF30cylQAcHNNCaIKkqU4WHEPBV6gacogyxkM7NPnfc13q4vqC1hBXFCyo6rTGgEh04xrCQ9ULz9x0Lp+vp+fvFcGB5Vf79UEZw1NQVT4+o3w5Zvs0hrjLOYpuqPMfjGUaU6V8ZalrfIg+R6Fh8Bpu/4xKauAybZXSFmlmYbloZDw87V8RVKoalPcvnia2Zw/UFto/d7OA4lRobMY4EpHLLz1u43fbT8vfdHNXn8wxOa2gnhUUPOb7GLq41zqVLPT0PUpK0nmrPuSYCCDSL9BFs9uNxDi5/5m9p4xrSnES3ZpOKIFfuISrbj4aMF/z3crr6LWQ3GCJ9J8YkgMxP83KJ0L+/i8vfsflw/n4t/v1IOiWyK54ccbwY7KSXa9jODcbfkVNPzw2UjJuqF/6aVKByaEGf5BCdgi9bj38HJzOLa2nmJXTjksNT01hyiMZoF/zwlvn889dXsmlfGiMT9F+R7ssxjjBECKQRiOHjFS1abI8Pvnor733DdjoaStTs3y/39EhOzyxS5HmUQ1zK6dysmsUjJMRLWYmxOxzqIkFqfJyCYRgU/btYSTufJs1r1SzuUVeVrfmk1ZBgCLvgD2va+dRXV/Lnh9q1G7LUHZdKZn3qjmNUhzL/vpu38LIWRy3Lceklm3njBXtIOhLtlXwevzZ9X9ICipRoxKCFBFnupJtPGmdy50BaQxXG7rgSIFSJLB4P0yduYQ6LuYxG3kqBJropIi1cJH2iGhKEQVe1C6TgZpbPk1sy/MvXVvKj3ywgn/BItpQ0sjzmuuMYlSPK57Fd3P6yet13P8nZpx3C7ZFZyjXo+4Igh18qdsXTY6mrM8fNHOBS4xweVX2/B2+otIZaUJcdIIKk5XMrtnqIbqSJo3krrVymoYoghyhwlCpjKjzcKF7gSPvvw3lEX/zuEr5UbR5RjLFjKP/+eWE+z9J+nC7J1aohnycSfvH0BDk9UsCS5xDfYjtXawGLeHr24xnnVOfpGQl1JUC4EwTGsUSQP4PF+byWJlWJVmqVmZgzydBfWykJBJMpXjATEd6rcfHvD/b0SA6/wSH6uY69XGe8hO6xeHomlAADJAiyZMQv6/p/5sW0cCUNPJdeLbCJKgsqiNWVoZp4QT36EcUIMCifxxmiP89T9P0adnhdGsXYlbrdEtvo5WrW8R3jzeT9X5NiDY7kp9X7ltR9B4gw4CGSxftUHP92TmAunyfD35LFJYsXWgXVGcfldsEw8QLtRxTbBfVBBfn7Nev7kfRJwbqNzyySFFhHFx/ldH6j00nq4OmZ8B2gHGqxPxKmT9zFUtq4nEYuIYdND0UlgV1hgU2EyZRHNJ0xXvk8gqieWoQ/8vT08Qe6uNx4AWvq6ek5ogTQ3bC8wOY3dLCQS2ngnbi0cLDG9AndWiZRHtF0wnjq+5HwS4Ft0K0hQQaPAj9lP5cbZ/P4SAUs9ca4qUCD4V+ExZvCHKJf0sAS3kQzH9cCm4Par8us2kMUXsyK84hiu2B0VKvvV+nICGovwgIW0fdt+shpq5LPGuezR4X/jvp6eo74DhBhIH3iePUFwT2crwU2aS2wkRYsZq0eIp3uOEIeUWwXVIDx1vflnkstoZStz9acnv10cTWbwgIWEf6bcGvJ6akVE7YDDJBgcPrE3byAVv6FRl6gLViyyGWoKX1CUJe645mI8dT3D6c1BJ4eMXb72USWK7iZ7/MZ3Mh1Ppa0hlow4QQYIIKkT7RgauH97RzLbK6lgfPVRSpeoqDiuDoPUWwXVI/x1vcDCQu6NUh7qlZsHB6gi0uN0/ldtQUs9cYRI4BeldtJMCf0EP2KRSzhMtp4M9mwBUuQQ1RZC5ZyxPGCyjCe+r5APD2BwhMUsEhOT3mrElkE1wLvqLyApd44ogRQEgxuwTKPfyLDP+HTpukTtRTYhDtBbBeMgPHU9yPhDzw9Dk3YNFIizw/oKmtVEgRKBzVOnVgccQIoCQa3YDmBN9LMZSRYqi1YAuO4uhyikASC2C4YhInQ98XTI8ItOT3SokoKWA7yOeMcDhwJY3c4TAoCKAmiApvAQ+RzD+fSwedIcYK2YHG0J11Q81mN6y0kwqSpOz6SmBh9P2hVIp2IxNg12cMhrmYn39QCFklou4nSeKQ11IJJQ4BQrp9aYHMnz6WDq2jiRQMeosAqqKxLcDlmul0w3vp+eVqD9OCXApZ+HqeXT3ALP+Yz9SlgqTcmFQEiPKXA5g6OZg5XkeL/0I+pyXSSVF1tgU24E8xIu2C89X2RIu1rGbYqEWO3nzUc5HLjTP4QOTvGWr01HpiUBNDdQDxEZ2NqlZm0YFnKx2jgLWpSiV0QFdhU031iJtoF46nvC8oLWBpI0CiDt/k1XXzcOItHpNs4Xz+ynp6RMGkJoCQQD9FFWEoCKbBZyVt1go00wpMWLEYNLVgiTPc8ovHW9yPhl66c4uYUY7eJPAf5Fge42nhxWMByE55xxZH19ExZAigJDhvHhwtsGvk0GVaGxnFtHqLwBk7LPKKJ0/cDT48UsEA3Oa5jH/8+ngUs9cak3gEGbIJgGubhApt7eAkdXIvNyQMtWIJO1dUV2ExHu2Ai9H2BeHqkwlsS2qRVSQ9X8xDfGu8ClnpjShBAdwIR7uu1BUtQYFPegiXIIfLCqQU1pU8Ipny8YLz1fZGWaAJLMixgyZW1KrkRg+OwJqOxOxymDAHKdgNZ6QPjWFqwdGi98WvIkqAvbNJbi4co3A2mZLxgovT9aAKLFLBIHn+eP9LFpwZalQQTRyc8oW0smHIE0N2g3Di+ndm089GwwKZZxzhVO8GmHFMtXjDe+n5oK2mrkqAprU0DPv38hIN8wngBGzW4lR96Astkx5QkgJJA0icuIqGdqqXAZhFvoU1bsMxX41gcdNVOsIkwVeqOx1vfPyz8h2ftNpGlmxvYzlVawBJEdie1p2ckTFkCKAnK0yck0vhyXkWzzi0IZhyXwnzS0IioCpO97ngi9P2ogEXWfylgkVm7veGs3efTq305+2prSjtZMKUJ8BQShA2T/Lt5Ee1cRWZgxrEoRJXNOB4Kky1eMBH6/uAClg6S5bN2ZcYut5Icr1YlE4kpT4BwcQ88RG/XuRaOfxfH64zjNOeR1RnHwV5QS4FNqAZMinjBROj75Z6eqIBl0KxdqeGYSp6eaasCDcZTJtj8nkUDM477wgKbYLhr9QU2giNtF0yUvl/JrN06NKWdLJgWO0A56j7juBxHyi4Yb30/3OW0gKWGWbtTGdOOAKoSjceM40FEmJB4wUTo+4eFv+ZZu1MZ05IASoLIQ7Qel4u1wCZowdIwMONYUumqm2BTjvGOF0yUvi8IJrC4mtMz1Kzdl408a3cqY9oSYIAEN2FzUVB7qi1YOvhn0vyN1hVIC5ZaJthEGC+7YCL0/cOeHhl27jNbg1mb6DvyrUomEtOaABHqPuN4PO2CidD3I09PnWbtTmXMCAKEdkH9ZxzX0y6YSH2/zrN2pzJmDAGUBOMx47gedsFE6PsCqd4ah1m7UxkzigDhTmDyXOo743jQTlBV3bEIvyXztFzcXNm8rfc8wdmndeN2j2HeVpmt8pS0hjrP2p3KmHEEUBKMx4zjWuwC38fzDKyEj9Njh/N1w3lby/pxOg3x0JBI+hLhrr4djCC6w+M4a3cqY0YSQEkwXjOOK7ELvnYUT2xtJDm7gJnwyR9I0tHo8r7XbeG9r9tOR+MY5usOQUTtqjSOs3anMmYsASKMy4zj4eyCRrCafe64t5UrvraKO+6bJb0zOXplH5e/bRP/97y9pMYyX3fQ907UrN2pjBlPgFAlqv+M45Hsgrk+Gzdn+NR/HMWu/Wk+9Z4nefEZB3EPGrjZGufrDhb+CZy1O5UREyDEuMw4HsYukKLORIvPgU6b/qLFkvl53H4Dr3+M+r4g8vRM4KzdqYyYAGUYsgVLPWYcD7YLHNFODBJNPljg9krRgY8VdD6t3dgtL2CZwFm7UxkxAQbhaS1Y6jXj+Onfo6NcxRq3LB/TqlHwBYMLWCZ41u5URkyAITBuM46H+q4wCFYzojt4BGftTmXEBBgB4zLjuJ6YJLN2pzLkEsYYBjq9ZD2uv5GUcRbb2MnH6eM60vRq+2+ZfCVTD+UqTvRSEhi7vvr4m0jQgEGWmzjAu8JB00nWYkgTsUDRijEUJvq2TUmM24zjWiB3TB6TaNbuVEZMgAoxbjOOq0Ek/JNs1u5URkyAKjBuM44rwWBPzySatTuVEROgBozbjONhjRH9w6SdtTuVERvBNUAMS3biSltA4xweZQv/SC9foxmHZpK4app6dbm6gacnMHbF0G3HJsvv2M1bdNC0zNr9Oqb06Z/oKevTAfEOMAaM24zjCJGnZ5LP2p3KiHeAMcC4GJfv4UiPTOOldLOWaznEx/DYpr00E7jaoVRQzVJTbuxKMnM7SdL00asTWD5knMWmgVm7R3jQ9FRHNbclxjCo64zjw5HdKTNrdyojJkCd8DQPUS0zjsvTGqbQrN2pjJgAdUbNM47lTkzRWbtTGbENUGeoh+gOpNw3aZzN42zmfeT4Mhmy6sGRPH2J4pZfefn5cKsSiyZMcvyKTt6ig6alfddGDE6YWuOHpgLiHWCcMOyMY4857Kegg76D1oxS+B7M2m2dmrN2pzJiAowjhi2wSbGSLoo6tUD8Q+LJkVYlxtSctRsjxrAQEogK4/tS+wUy49h/lPv9Tfj+/RT8NfT7G/H9J9jh388/+jeQlmVJXKva5TpGjKkO8RD512OrgSwkuIOT/Yf5rZJgO77/COv9e7lA2oKK6iQR5rAyLUaM6QMpsNEAlpDgdlb56/ihv4G7/L/wQn1O/n5jLPwxpjFEFVKvTkCC2f4fWRIKvyU7hMYTYsSYzhDd3r9dJ94rQlLE+n6MmQO1C24noau+Hwt/jBmKWOU5svj/EMiJNCqR/9gAAAAASUVORK5CYII=";
-const VERSION = 'v48';
-const KEY = 'statbench360_torneo_v1';
+const VERSION = 'v49';
+// Cada torneo instalado aparte (dirección t-xxxx) guarda lo suyo por separado: no se mezcla con CupPlan360 ni con otros torneos
+const TP = { id: (location.pathname.match(/\/t-([a-z0-9]{8,20})$/) || [])[1] || '' };
+let KEY = 'statbench360_torneo_v1' + (TP.id ? ':' + TP.id : '');
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = p => p + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-3);
@@ -1209,7 +1211,7 @@ async function rpc(fn, args) {
   if (vacio && res.status === 403) throw new Error('Código incorrecto');
   if (vacio && res.status === 409) throw new Error('Esa clave ya existe: elige otra');
   if (res.ok && /^cp_/.test(fn) && fn !== 'cp_org_wipe' && body === null) throw new Error('Error del servidor');   // nunca dar por guardado algo sin confirmación
-  if (!res.ok) { const msg = String((body && (body.message || body.error)) || ''); if (/demasiados intentos/i.test(msg)) throw new Error('Demasiados códigos equivocados desde esta conexión. Espera 15 minutos o usa los datos del móvil'); if (/codigo incorrecto/i.test(msg)) throw new Error('Código incorrecto'); if (/clave de alta/i.test(msg)) throw new Error('La clave de alta no es correcta'); if (/clave ya en uso/i.test(msg)) throw new Error('Esa clave ya existe: elige otra'); if (/demasiados torneos/i.test(msg)) throw new Error('Demasiados torneos creados ahora mismo: prueba más tarde'); if (/alineacion cerrada|partido iniciado|partido no asignado|equipo no valido|jugador no valido|demasiados jugadores|version antigua|sin permiso|fuera de plantilla|solo el anotador|demasiados organizadores|partido finalizado/i.test(msg)) throw new Error(msg.match(/alineacion cerrada|partido iniciado|partido no asignado|equipo no valido|jugador no valido|demasiados jugadores|version antigua|sin permiso|fuera de plantilla|solo el anotador|demasiados organizadores|partido finalizado/i)[0]); if (/Could not find the function|does not exist/i.test(msg)) throw new Error('Falta ejecutar el SQL de Supabase (torneos o equipo online)'); const kn = msg.match(/dorsal repetido|plantilla bloqueada|plantilla demasiado grande|equipo no encontrado|demasiados registros|datos no validos|codigos no validos/i); if (kn) throw new Error(kn[0]); throw new Error('Error del servidor'); }
+  if (!res.ok) { const msg = String((body && (body.message || body.error)) || ''); if (/demasiados intentos/i.test(msg)) throw new Error('Demasiados códigos equivocados desde esta conexión. Espera 15 minutos o usa los datos del móvil'); if (/codigo incorrecto/i.test(msg)) throw new Error('Código incorrecto'); if (/clave de alta/i.test(msg)) throw new Error('La clave de alta no es correcta'); if (/clave ya en uso/i.test(msg)) throw new Error('Esa clave ya existe: elige otra'); if (/demasiados torneos/i.test(msg)) throw new Error('Demasiados torneos creados ahora mismo: prueba más tarde'); if (/alineacion cerrada|partido iniciado|partido no asignado|equipo no valido|jugador no valido|demasiados jugadores|version antigua|sin permiso|demasiados avisos|fuera de plantilla|solo el anotador|demasiados organizadores|partido finalizado/i.test(msg)) throw new Error(msg.match(/alineacion cerrada|partido iniciado|partido no asignado|equipo no valido|jugador no valido|demasiados jugadores|version antigua|sin permiso|demasiados avisos|fuera de plantilla|solo el anotador|demasiados organizadores|partido finalizado/i)[0]); if (/Could not find the function|does not exist/i.test(msg)) throw new Error('Falta ejecutar el SQL de Supabase (torneos o equipo online)'); const kn = msg.match(/dorsal repetido|plantilla bloqueada|plantilla demasiado grande|equipo no encontrado|demasiados registros|datos no validos|codigos no validos/i); if (kn) throw new Error(kn[0]); throw new Error('Error del servidor'); }
   return body;
 }
 const rndCode = n => { const a = new Uint8Array(n); crypto.getRandomValues(a); return Array.from(a, x => 'abcdefghjkmnpqrstuvwxyz23456789'[x % 31]).join(''); };
@@ -1617,9 +1619,10 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
   function brandApply(b) { b = sanBrand(b); applyTheme(b.pal); applyLogo(b.logo); marca(); }
 
   // ---------- almacenamiento ----------
-  const jget = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
-  const jset = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-  const base = () => location.origin + location.pathname;
+  const JCOM = ['cupplan_apps_v1', 'cupplan_push_v1'], jk = k => TP.id && !JCOM.includes(k) ? k + ':' + TP.id : k;   // comunes: qué apps hay y qué avisos están activos
+  const jget = k => { try { return JSON.parse(localStorage.getItem(jk(k)) || 'null'); } catch (e) { return null; } };
+  const jset = (k, v) => { try { if (v == null) localStorage.removeItem(jk(k)); else localStorage.setItem(jk(k), JSON.stringify(v)); } catch (e) {} };
+  const base = () => location.origin + location.pathname.replace(/[^/]*$/, '');   // enlaces de invitación: fuera de index.html, que es lo que ocupa CupPlan360 instalada
 
   // ---------- sanitizadores de lo que llega de la nube ----------
   function sanRoster(d) {
@@ -1794,6 +1797,16 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
   }
   const tbNote = c => 'Desempate: ' + (c.tb || TBP.hab).map(k => TBK[k].replace(/ \(.*/, '').toLowerCase()).join(', ') + '. Solo cuentan los partidos finalizados.';
   function tieNotes(D, rows, o) { return rows.notes.map(n => `<p class="${n.k ? 'mut' : 'warn'}" style="margin-top:6px">${n.ids.map(i => esc(tnm(D, i))).join(', ')}: ${n.k === 'man' ? 'orden decidido por el organizador' : n.k ? 'empate a puntos, decide «' + esc(TBK[n.k].replace(/ \(.*/, '').toLowerCase()) + '»' : 'empate sin resolver' + (o || '')}</p>`).join(''); }
+  // ---------- listas largas: plegables y buscador de equipo ----------
+  const OP = {}, QS = { t: '', f: '' }, VWKEY = 'cupplan_vw_v1';   // qué plegables ha abierto cada uno (se conserva al repintar) y qué busca
+  document.addEventListener('click', e => { const s = e.target.closest && e.target.closest('summary'), d = s && s.parentElement; if (d && d.dataset.op) setTimeout(() => { OP[d.dataset.op] = d.open; }, 0); });
+  const fold = (k, open, title, html, cls) => `<details class="${cls || 'card'} fold" data-op="${esc(k)}" ${(k in OP ? OP[k] : open) ? 'open' : ''}><summary>${title}</summary>${html}</details>`;
+  const plain = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const qHit = n => !QS.t || plain(n).includes(plain(QS.t));
+  const qBox = ph => `<input id="q_s" type="search" value="${esc(QS.t)}" placeholder="${ph || 'Buscar un equipo'}" aria-label="${ph || 'Buscar un equipo'}" maxlength="40" autocomplete="off">`;
+  document.addEventListener('input', e => { if (e.target.id !== 'q_s') return; QS.t = e.target.value; const p = e.target.selectionStart; if (MODEF) MODEF(); const n = $('#q_s'); if (n) { n.focus(); try { n.setSelectionRange(p, p); } catch (x) {} } });
+  const catChips = (cats, cur, all, act) => cats.length < 2 ? '' : `<div class="chips hs">${all ? `<button class="chip ${cur ? '' : 'a'}" data-o="${act}" data-v="">${all}</button>` : ''}${cats.map(c => `<button class="chip ${c.id === cur ? 'a' : ''}" data-o="${act}" data-v="${esc(c.id)}">${esc(c.n)}</button>`).join('')}</div>`;
+
   function tableHtml(D, catId, mine, o) {
     const ts = D.teams.filter(t => t.cat === catId); if (!ts.length) return '<div class="card"><p class="mut">Todavía no hay equipos en esta categoría.</p></div>';
     const gs = [...new Set(ts.map(t => t.g))].sort((a, b) => (a || '~').localeCompare(b || '~'));
@@ -1801,19 +1814,20 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
     return (kd ? ko : '') + gs.map(g => {
       if (!g) return `<div class="card"><h2>Sin grupo asignado</h2><p class="mut">${ts.filter(t => !t.g).map(t => esc(t.n)).join(' · ')}</p></div>`;
       const rows = calcTable(D, catId, g);
-      return `<div class="card"><h2>Grupo ${esc(g)}</h2><table class="tb st t10"><tr><th>#</th><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>DG</th><th>Pts</th></tr>${rows.map((r, k) => `<tr class="${r.id === mine ? 'me' : ''}"><td>${k + 1}</td><td>${esc(tnm(D, r.id))}</td><td>${r.pj}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf}</td><td>${r.gc}</td><td>${r.dg > 0 ? '+' : ''}${r.dg}</td><td><b>${r.pts}</b></td></tr>`).join('')}</table>${tieNotes(D, rows)}</div>`;
+      return `<div class="card" id="gr_${esc(g)}" style="scroll-margin-top:80px"><h2>Grupo ${esc(g)}</h2><table class="tb st t10"><tr><th>#</th><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>DG</th><th>Pts</th></tr>${rows.map((r, k) => `<tr class="${r.id === mine ? 'me' : ''}"><td>${k + 1}</td><td>${esc(tnm(D, r.id))}</td><td>${r.pj}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf}</td><td>${r.gc}</td><td>${r.dg > 0 ? '+' : ''}${r.dg}</td><td><b>${r.pts}</b></td></tr>`).join('')}</table>${tieNotes(D, rows)}</div>`;
     }).join('') + (kd ? '' : ko) + scorersHtml(D, catId) + '<div class="note">' + esc(tbNote(D.cats.find(c => c.id === catId) || {})) + '</div>';
   }
   function gamesHtml(D, catId, o) {
     o = o || {}; const list = D.matches.filter(m => m.cat === catId && (!o.team || m.h === o.team || m.a === o.team)).sort((a, b) => mkey(a) < mkey(b) ? -1 : 1);
     if (!list.length) return '<div class="card"><p class="mut">Todavía no hay partidos' + (o.team ? ' de este equipo' : '') + '.</p></div>';
-    const days = [...new Set(list.map(m => m.d))];
-    return days.map(d => `<div class="card"><h2>${d ? esc(fmtDate(d)) : 'Sin fecha'}</h2>${list.filter(m => m.d === d).map(m => {
+    const days = [...new Set(list.map(m => m.d))], hoy = isoDay(new Date()), ant = days.filter(d => d && d < hoy && !list.some(m => m.d === d && m.live)), plg = list.length > 12 && ant.length && ant.length < days.length ? ant : [];
+    const one = ds => ds.map(d => `<div class="card"><h2>${d ? esc(fmtDate(d)) : 'Sin fecha'}</h2>${list.filter(m => m.d === d).map(m => {
       const fin = m.fin === '1' && m.hg != null && m.ag != null, where = [m.t, m.f, m.ph === 'G' ? (m.g ? 'Grupo ' + m.g : '') : '', m.rd].filter(Boolean).map(esc).join(' · ');
       const ra = (o.rowAttr && o.rowAttr(m)) || ((m.live || m.fin === '1' || (m.ev && m.ev.length)) ? `data-o="mdet" data-id="${esc(m.id)}" style="cursor:pointer"` : '');
       const res = m.live ? `<b style="font-size:16px;color:#ff6b6b">🔴 ${scTx(m)}</b><br><span class="mut">${esc(liveTx(D, m))}</span>` : fin ? '<b style="font-size:16px;white-space:nowrap">' + scTx(m) + '</b>' : '<span class="mut">' + esc(m.t || '—') + '</span>';
       return `<div class="mr" ${ra}><span><b>${esc(tnm(D, m.h, m.hl))} – ${esc(tnm(D, m.a, m.al))}</b><br><span class="mut">${where}</span>${o.extra ? o.extra(m) : ''}</span><span style="text-align:right">${res}</span></div>`;
     }).join('')}</div>`).join('');
+    return (plg.length ? fold('gm:' + catId, false, `Días anteriores <span class="mut">· ${list.filter(m => plg.includes(m.d)).length} partidos</span>`, one(plg), 'gt') : '') + one(days.filter(d => !plg.includes(d)));
   }
   // cuerpo común de las pestañas Partidos / Clasificación (público y entrenador)
   function pubBody(st, o) {
@@ -1824,24 +1838,27 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
     if (!P.cats.length) return '<div class="card"><p class="mut">El torneo aún no tiene categorías.</p></div>';
     if (!P.cats.some(c => c.id === st.cat)) st.cat = (P.cats.some(c => c.id === o.defCat) ? o.defCat : P.cats[0].id);
     const ts = P.teams.filter(t => t.cat === st.cat).sort((a, b) => a.n.localeCompare(b.n));
-    const sel = `<div class="card"><label style="margin-top:0">Categoría / modalidad</label><select id="v_cat">${P.cats.map(c => `<option value="${esc(c.id)}" ${c.id === st.cat ? 'selected' : ''}>${esc(c.n)} (${esc(c.mod)})</option>`).join('')}</select>${st.tab === 'games' ? `<label>Equipo</label><select id="v_team"><option value="">Todos los equipos</option>${ts.map(t => `<option value="${esc(t.id)}" ${t.id === st.team ? 'selected' : ''}>${esc(t.n)}${t.id === o.mine ? ' (mi equipo)' : ''}</option>`).join('')}</select>` : ''}</div>`;
-    return sel + (st.tab === 'table' ? tableHtml(P, st.cat, o.mine) : gamesHtml(P, st.cat, { team: st.team, rowAttr: o.rowAttr, extra: o.extra }));
+    const fnd = VW.on && st === VW && P.teams.length > 8, hits = fnd && QS.t ? P.teams.filter(t => qHit(t.n)).slice(0, 12) : [], mine = fnd && P.teams.find(t => t.id === st.team);
+    const sel = `<div class="card">${fnd ? (mine ? `<div class="mr" style="border:0;padding-top:0"><span><b>⭐ ${esc(mine.n)}</b><br><span class="mut">${esc((P.cats.find(c => c.id === mine.cat) || {}).n || '')}${mine.g ? ' · Grupo ' + esc(mine.g) : ''}</span></span><button class="btn s g" data-o="vwpick" data-v="${esc(st.cat)}" data-id="">Quitar</button></div>` : qBox('Busca tu equipo') + (QS.t ? `<div class="chips" style="margin-top:8px">${hits.map(t => `<button class="chip" data-o="vwpick" data-v="${esc(t.cat)}" data-id="${esc(t.id)}">${esc(t.n)} · ${esc((P.cats.find(c => c.id === t.cat) || {}).n || '')}</button>`).join('') || '<span class="mut">Ningún equipo coincide.</span>'}</div>` : '')) : ''}<label style="margin-top:${fnd ? 10 : 0}px">Categoría / modalidad</label><select id="v_cat">${P.cats.map(c => `<option value="${esc(c.id)}" ${c.id === st.cat ? 'selected' : ''}>${esc(c.n)} (${esc(c.mod)})</option>`).join('')}</select>${st.tab === 'games' ? `<label>Equipo</label><select id="v_team"><option value="">Todos los equipos</option>${ts.map(t => `<option value="${esc(t.id)}" ${t.id === st.team ? 'selected' : ''}>${esc(t.n)}${t.id === o.mine ? ' (mi equipo)' : ''}</option>`).join('')}</select>` : ''}</div>`;
+    return sel + (st.tab === 'table' ? tableHtml(P, st.cat, o.mine || (VW.on ? st.team : '')) : gamesHtml(P, st.cat, { team: st.team, rowAttr: o.rowAttr, extra: o.extra }));
   }
 
   // ---------- modo "ver el torneo" (enlace público) ----------
   const VW = { on: false, tab: 'games', cat: '', team: '' };
   let viewPoll = null;
+  function vwKeep() { jset(VWKEY, { k: PUB.code, n: PUB.name || '', cat: VW.cat || '', team: VW.team || '' }); }
   function viewStart(code, pal) {
+    const vk = jget(VWKEY); QS.t = ''; VW.cat = ''; VW.team = ''; if (vk && vk.k === code) { VW.cat = ID.test(vk.cat || '') ? vk.cat : ''; VW.team = ID.test(vk.team || '') ? vk.team : ''; }
     $('#wizbox').innerHTML = ''; VW.on = true; ORG.on = false; CO.on = false; clearInterval(orgPoll); clearInterval(coPoll); PUB.code = code; PUB.at = null; PUB.err = '';
     const m = pal && /^([0-9a-f]{6})-([0-9a-f]{6})$/i.exec(pal); if (m) applyTheme({ b: '#' + m[1].toLowerCase(), a: '#' + m[2].toLowerCase() });
     MODEF = viewRender; viewRender(); pubLoadView(); clearInterval(viewPoll); viewPoll = setInterval(() => { if (!document.hidden) pubLoadView(); }, 20000);
     try { history.replaceState(null, '', location.pathname + location.search + '#v=' + code); } catch (e) {}
   }
-  async function pubLoadView() { await pubLoad(PUB.code); if (PUB.brand && PUB.published) brandApply(PUB.brand); if (VW.on && !busyEdit()) viewRender(); }
+  async function pubLoadView() { await pubLoad(PUB.code); if (VW.on) { if (PUB.err === 'bad') { if ((jget(VWKEY) || {}).k === PUB.code) jset(VWKEY, null); } else if (PUB.at && PUB.published) { if (VW.team && !PUB.teams.some(t => t.id === VW.team)) VW.team = ''; vwKeep(); } } if (PUB.brand && PUB.published) brandApply(PUB.brand); if (VW.on && !busyEdit()) viewRender(); }
   function viewRender() {
     headerFor(PUB.name || 'Torneo', 'Resultados y clasificaciones · CupPlan360', '', 'none'); const g = document.querySelector('header .ib'); if (g) g.style.display = 'none';
     tabsFor([['games', '📅', 'Partidos'], ['table', '🏆', 'Clasificación']], VW.tab);
-    $('#main').innerHTML = pubBody(VW, {}) + (PUB.published ? instMode() : '') + `<div class="foot">Creado con <b>CupPlan360</b> · Generated by <b>GpM1978</b> (${VERSION})${FOOTX}</div>`;
+    $('#main').innerHTML = (PUB.published && !PUB.err && PUB.teams.length ? puCard('p') : '') + pubBody(VW, {}) + (PUB.published ? instMode() : '') + `<div class="foot">Creado con <b>CupPlan360</b> · Generated by <b>GpM1978</b> (${VERSION})${FOOTX}</div>`;
   }
 
   // ====================================================================
@@ -1903,12 +1920,19 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
   const _wizBase = _wizard; window.wizOwn = _wizBase;
   const orgSum = d => { const l = k => Array.isArray(d && d[k]) ? d[k].length : 0, p = (n, a, b) => n + ' ' + (n === 1 ? a : b), cs = Array.isArray(d && d.cats) ? d.cats.map(c => clean(c && c.n, 40)).filter(Boolean).slice(0, 4).join(', ') : ''; return esc((cs || 'sin categorías') + ' · ' + p(l('teams'), 'equipo', 'equipos') + ' · ' + p(l('matches'), 'partido', 'partidos')); };
   function welcome() {
-    const box = $('#wizbox'); if (!box) return; const og = jget(ORGKEY), sc0 = jget(SCKEY), co0 = jget(COKEY);
-    box.innerHTML = `<div id="wiz"><div class="in"><div style="text-align:center;margin:10px 0 14px"><img src="${SHIELD}" style="width:70px"><h2 style="color:#ffcc00;margin-top:6px">CupPlan360</h2><div class="mut">¿Qué quieres hacer?</div></div>
-      <div class="card"><h2>🏆 ${og ? 'Mi torneo' : 'Organizar un torneo'}</h2>${og ? `<p class="mut" style="margin-bottom:8px">Guardado en este dispositivo: ${orgSum(og.d)}</p><button class="btn" data-o="orgopen">Abrir ${esc((og.d && og.d.name) || 'mi torneo')}</button><button class="btn g" data-o="orgguide" style="margin-top:8px">Asistente de configuración</button><button class="btn s g" data-o="orgother" style="margin-top:8px;width:100%">Abrir otro torneo con su clave</button>` : `<p class="mut" style="margin-bottom:8px">Tú creas el torneo y un asistente te guía paso a paso: categorías, equipos, partidos y anotadores. Al final invitas a todos con un enlace.</p><button class="btn" data-o="orgnew">Crear un torneo</button><button class="btn g" data-o="orghave" style="margin-top:8px">Ya tengo un torneo creado</button>`}</div>
-      <div class="card"><h2>🔗 Me han invitado a un torneo</h2><p class="mut" style="margin-bottom:8px">Pega el enlace o el código que te envió el organizador. ${og ? '' : 'Si eres tú, también vale tu clave.'}</p>${sc0 && sc0.code ? `<button class="btn" data-o="anreopen2" style="margin-bottom:8px">Mis partidos de anotador · ${esc(sc0.name || 'Torneo')}</button>` : ''}${co0 && co0.code ? `<button class="btn" data-o="coopen" style="margin-bottom:8px">Mi equipo · ${esc((co0.team || {}).n || co0.tname || 'Torneo')}</button>` : ''}<input class="o_link" placeholder="https://… o código" autocomplete="off"><button class="btn g" data-o="pastelink" style="margin-top:8px">Entrar</button></div>
-      <p class="mut" style="text-align:center;margin:16px 0 6px">¿Eres entrenador y solo quieres repartir los minutos de tu equipo?</p>${privAny() && !(co0 && co0.code) ? '<button class="btn s g" data-o="privopen" style="width:100%;margin-bottom:12px">Abrir los minutos de mi equipo</button>' : '<button class="btn s g" data-o="wizown" style="width:100%;margin-bottom:12px">Usarla sin torneo online</button>'}
-      ${instCard()}<div class="foot">Creado con <b>CupPlan360</b> · Generated by <b>GpM1978</b> (${VERSION})${FOOTX}</div></div></div>`;
+    const box = $('#wizbox'); if (!box) return; const og = jget(ORGKEY), sc0 = jget(SCKEY), co0 = jget(COKEY), vw0 = jget(VWKEY), B = [], bt = (o, t, sub) => B.push(`<button class="btn ${B.length ? 'g' : ''}" data-o="${o}" style="margin-top:8px"><span style="display:block">${t}</span><span style="display:block;font-weight:400;font-size:12.5px;opacity:.85;margin-top:2px">${sub}</span></button>`);
+    if (og && og.code) { const d = og.d || {}; bt('orgopen', (og.gd ? 'Seguir preparando ' : '') + esc(d.name || 'Mi torneo'), '🏆 Organizador · ' + orgSum(d)); }
+    if (sc0 && sc0.code) bt('anreopen2', esc(sc0.name || 'Torneo'), '📝 Anotador · mis partidos');
+    if (co0 && co0.code) bt('coopen', esc((co0.team || {}).n || 'Mi equipo'), '🏟 Cuerpo técnico · ' + esc(co0.tname || 'Torneo'));
+    if (vw0 && /^[a-z0-9]{16,64}$/.test(vw0.k || '')) bt('vwopen', esc(clean(vw0.n, 80) || 'Torneo'), '👀 Resultados y clasificación');
+    if (privAny() && !(co0 && co0.code)) bt('privopen', 'Minutos de mi equipo', '⏱ Privado, sin torneo online');
+    const inv = `<p class="mut" style="margin-bottom:8px">Pega el enlace o el código que te envió el organizador. ${og ? '' : 'Si eres tú, también vale tu clave.'}</p><input class="o_link" placeholder="https://… o código" autocomplete="off"><button class="btn g" data-o="pastelink" style="margin-top:8px">Entrar</button>`,
+      org = '<p class="mut" style="margin-bottom:8px">Tú creas el torneo y un asistente te guía paso a paso: categorías, equipos, partidos y anotadores. Al final invitas a todos con un enlace.</p><button class="btn" data-o="orgnew">Crear un torneo</button><button class="btn g" data-o="orghave" style="margin-top:8px">Ya tengo un torneo creado</button>',
+      own = '<p class="mut" style="margin-bottom:8px">Para entrenadores que solo quieren repartir los minutos de su equipo.</p><button class="btn s g" data-o="wizown" style="width:100%">Usarla sin torneo online</button>';
+    box.innerHTML = `<div id="wiz"><div class="in"><div style="text-align:center;margin:10px 0 14px"><img src="${SHIELD}" style="width:70px"><h2 style="color:#ffcc00;margin-top:6px">CupPlan360</h2><div class="mut">${B.length ? 'Toca para entrar' : '¿Qué quieres hacer?'}</div></div>`
+      + (B.length ? `<div class="card"><h2>${B.length > 1 ? 'Tus torneos' : 'Tu torneo'}</h2>${B.join('')}</div>` + fold('w_in', false, '🔗 Entrar en otro torneo', inv + (og ? '<button class="btn s g" data-o="orgother" style="margin-top:8px;width:100%">Abrir otro torneo con su clave</button>' : '')) + (og ? '' : fold('w_org', false, '🏆 Organizar un torneo', org)) + (privAny() ? '' : fold('w_own', false, '⏱ Repartir los minutos de mi equipo', own))
+        : `<div class="card"><h2>🏆 Organizar un torneo</h2>${org}</div><div class="card"><h2>🔗 Me han invitado a un torneo</h2>${inv}</div><div class="card"><h2>⏱ Minutos de mi equipo</h2>${own}</div>`)
+      + `${instCard()}<div class="foot">Creado con <b>CupPlan360</b> · Generated by <b>GpM1978</b> (${VERSION})${FOOTX}</div></div></div>`;
     UI.wstep = 0; PRIV.on = false; PRIV.wiz = false; applyTheme(null); applyLogo(''); marcaOff();
   }
   wizard = function (step) { if ((step || 1) === 1) { welcome(); return; } _wizard(step); };
@@ -1939,6 +1963,27 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
     const T = k.length < 16 ? [] : [['cp_team_get', { p_code: k, p_rev: null }, () => coStart(k)], ['cp_sc_get', { p_code: k }, () => scStart(k)], ['cp_public_get', { p_code: k }, () => viewStart(k)]]; T.push(['cp_org_get', { p_code: k }, () => orgEnter(k)]);
     toast('Comprobando el código…'); for (const [f, a, go] of T) { try { const r = await rpc(f, a); if (r && (!Array.isArray(r) || r.length)) { go(); return; } } catch (e) { if (e.message !== 'Código incorrecto') { toast(e.message); return; } } } toast('Ese código no es de ningún torneo. Revísalo o pide uno nuevo');
   }
+  // ---------- cada torneo compartido, como app aparte ----------
+  // Un enlace de invitación se abre en su propia dirección (t-<número al azar>), fuera de la de CupPlan360: así el móvil deja instalarlo aunque ya esté CupPlan360.
+  // Qué enlace corresponde a cada número solo se guarda en este dispositivo: ni la dirección ni la ficha de instalación llevan códigos privados.
+  const TKEY = 'cupplan_apps_v1', TDIR = location.pathname.replace(/[^/]*$/, '');
+  const tAll = () => { const q = jget(TKEY); return q && typeof q === 'object' && !Array.isArray(q) ? q : {}; };
+  const tOk = x => !!x && /^[cvso]$/.test(x.k) && /^[a-z0-9]{12,64}$/.test(x.c || '');
+  const tHash = x => x.k === 'o' ? '' : '#' + x.k + '=' + x.c + (/^[0-9a-fA-F]{6}-[0-9a-fA-F]{6}$/.test(x.p || '') ? '&p=' + x.p : '');
+  const tNow = () => VW.on ? { k: 'v', c: PUB.code } : CO.on ? { k: 'c', c: CO.code } : SC.on ? { k: 's', c: SC.code } : ORG.on && ORG.d ? { k: 'o', c: ORG.code } : null;
+  const tCan = () => 'serviceWorker' in navigator && location.protocol !== 'file:' && !isStandalone();
+  function tId(x) { const q = tAll(), id = Object.keys(q).find(i => q[i] && q[i].k === x.k && q[i].c === x.c); if (id) return id; const n = rndCode(12), l = Object.keys(q); if (l.length >= 30) delete q[l[0]]; q[n] = { k: x.k, c: x.c, p: x.p || '' }; jset(TKEY, q); tCopy(x, n); return n; }
+  // Lo que ya hubiera de ese torneo pasa a su app; lo pendiente de enviar solo queda en un sitio para que no se envíe dos veces
+  function tCopy(x, n) {
+    try {
+      const g = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, p = (k, v) => localStorage.setItem(k, JSON.stringify(v)), K = { c: COKEY, s: SCKEY, o: ORGKEY, v: VWKEY }[x.k], o = g(K); if (!o || (o.code || o.k) !== x.c) return;
+      p(K + ':' + n, o); if (x.k === 's') { o.loc = {}; o.dirty = {}; p(K, o); } else if (x.k === 'o') { if (o.dirty) { o.dirty = 0; o.b = ''; o.rev = 0; p(K, o); } } else if (x.k === 'c') { [LNKEY, 'statbench360_torneo_v1'].forEach(k => { const v = localStorage.getItem(k); if (v) localStorage.setItem(k + ':' + n, v); }); }
+    } catch (e) {}
+  }
+  function tDrop() { const x = tNow(), q = tAll(); Object.keys(q).forEach(i => { if (x && q[i] && q[i].c === x.c) delete q[i]; }); jset(TKEY, q); }
+  // Primera visita: cuando la app ya está guardada en el dispositivo, la dirección pasa a ser la del torneo sin recargar
+  function tMove() { if (TP.id || !tCan()) return; const go = () => { const x = tNow(); if (TP.id || !x || !x.c || !TP.link) return; const id = tId(x); TP.id = id; KEY = 'statbench360_torneo_v1:' + id; persist(); try { history.replaceState(history.state, '', TDIR + 't-' + TP.id + (x.k === 'v' ? tHash(x) : '')); } catch (e) {} MK.sig = ''; marca(); if (MODEF && !busyEdit()) MODEF(); }; if (navigator.serviceWorker.controller) go(); else navigator.serviceWorker.addEventListener('controllerchange', go, { once: true }); }
+
   // ---------- icono y nombre del torneo al instalar la app ----------
   // El teléfono genera la ficha de instalación con el logotipo del torneo y el service worker la sirve desde su propia copia. No se envía nada a ningún sitio.
   const MK = { sig: '', n: 0, name: '' };
@@ -1955,26 +2000,26 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
     const r = px * k / Math.max(im.width, im.height), w = im.width * r, h = im.height * r; x.drawImage(im, (px - w) / 2, (px - h) / 2, w, h); return c.toDataURL('image/png');
   }
   function marca() {
-    const m = marcaNow(), b = m && m.b; if (!m || !m.n || !b || !b.logo || b.ic === '0' || isStandalone()) { marcaOff(); return; }
-    const sig = hash8([m.n, b.logo, b.pal.b, m.k, m.s].join('|')); if (sig === MK.sig) return; if (!MK.title) MK.title = document.title; MK.sig = sig; const turn = ++MK.n, im = new Image();
+    const m = marcaNow(), b = m && m.b; const own = !!(b && b.logo && b.ic !== '0'); if (!m || !m.n || isStandalone() || (!own && !TP.id)) { marcaOff(); return; }
+    const sig = hash8([m.n, own ? b.logo : '', b ? b.pal.b : '', m.k, m.s, TP.id].join('|')); if (sig === MK.sig) return; if (!MK.title) MK.title = document.title; MK.sig = sig; const turn = ++MK.n, im = new Image();
     im.onload = async () => {
       if (turn !== MK.n) return; const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#04112b';
       try {
-        headLink('apple-touch-icon', marcaIcon(im, 180, bg, .8)); const t = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (t) t.content = m.n; document.title = m.n + ' · CupPlan360'; MK.name = m.n;
+        headLink('apple-touch-icon', own ? marcaIcon(im, 180, bg, .8) : 'apple-touch-icon.png'); const t = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (t) t.content = m.n; document.title = m.n + ' · CupPlan360'; MK.name = m.n;
         if (!('serviceWorker' in navigator) || !window.caches || location.protocol === 'file:') return;
         await navigator.serviceWorker.ready; if (!navigator.serviceWorker.controller) await new Promise(r => { navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }); setTimeout(r, 4000); });
-        if (turn !== MK.n || !navigator.serviceWorker.controller) return; const id = hash8(m.k), dir = location.origin + location.pathname.replace(/[^/]*$/, ''), url = dir + 'marca/' + id + '.webmanifest';
-        const f = { name: m.n, short_name: m.n.slice(0, 24), description: m.n + ', con CupPlan360', lang: 'es', id: dir + '?torneo=' + id, start_url: dir + 'index.html' + m.s, scope: dir, display: 'standalone', orientation: 'any', background_color: bg, theme_color: bg,
-          icons: [{ src: marcaIcon(im, 192, bg, .84), sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: marcaIcon(im, 512, bg, .84), sizes: '512x512', type: 'image/png', purpose: 'any' }, { src: marcaIcon(im, 512, bg, .6), sizes: '512x512', type: 'image/png', purpose: 'maskable' }] };
+        if (turn !== MK.n || !navigator.serviceWorker.controller) return; const id = TP.id || hash8(m.k), dir = location.origin + TDIR, app = dir + 't-' + id, url = dir + 'marca/' + id + '.webmanifest';
+        const f = { name: m.n, short_name: m.n.slice(0, 24), description: m.n + ', con CupPlan360', lang: 'es', id: TP.id ? app : dir + '?torneo=' + id, start_url: TP.id ? app + m.s : dir + 'index.html' + m.s, scope: TP.id ? app : dir + 'index.html', display: 'standalone', orientation: 'any', background_color: bg, theme_color: bg,
+          icons: !own ? [192, 512, 'maskable-512'].map(z => ({ src: dir + 'icon-' + z + '.png', sizes: z === 192 ? '192x192' : '512x512', type: 'image/png', purpose: z === 'maskable-512' ? 'maskable' : 'any' })) : [{ src: marcaIcon(im, 192, bg, .84), sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: marcaIcon(im, 512, bg, .84), sizes: '512x512', type: 'image/png', purpose: 'any' }, { src: marcaIcon(im, 512, bg, .6), sizes: '512x512', type: 'image/png', purpose: 'maskable' }] };
         await (await caches.open('marca360')).put(url, new Response(JSON.stringify(f), { headers: { 'content-type': 'application/manifest+json' } })); if (turn !== MK.n) return; DIP = null; headLink('manifest', url + '?v=' + sig);
       } catch (e) {}
     };
-    im.src = b.logo;
+    im.src = own ? b.logo : 'icon-192.png';
   }
   // Tarjeta para instalar dentro de un torneo
   function instMode() {
-    if (isStandalone() || location.protocol === 'file:') return ''; const m = marcaNow(); if (!m || !m.n) return ''; const own = m.b && m.b.logo && m.b.ic !== '0';
-    const how = DIP ? '<button class="btn" data-o="install">Instalar</button>' : isIOS() ? '<p class="mut">En iPhone o iPad: ábrela en <b>Safari</b>, pulsa <b>Compartir</b> y elige <b>Añadir a pantalla de inicio</b>.</p>' : '<p class="mut">En el menú del navegador (⋮) elige <b>Instalar app</b> o <b>Añadir a pantalla de inicio</b>.</p>';
+    const m = location.protocol === 'file:' ? null : marcaNow(), t = tNow(); if (!m || !m.n || (isStandalone() && (TP.id || !t || isIOS()))) return ''; const own = m.b && m.b.logo && m.b.ic !== '0';
+    const how = isStandalone() ? '<p class="mut" style="margin-bottom:8px">Se abrirá en el navegador. Pulsa allí <b>Instalar</b> y quedará como una app aparte, solo con este torneo. Si no ves el botón, elige en su menú (⋮) <b>Abrir en Chrome</b>.</p><button class="btn g" data-o="tapp">Tenerlo como app aparte</button>' : DIP && (TP.id || !t) ? '<button class="btn" data-o="install">Instalar</button>' : !TP.id && t && !isIOS() && 'serviceWorker' in navigator ? '<button class="btn" data-o="tapp">Instalar como app aparte</button>' : isIOS() ? '<p class="mut">En iPhone o iPad: ábrela en <b>Safari</b>, pulsa <b>Compartir</b> y elige <b>Añadir a pantalla de inicio</b>.</p>' : '<p class="mut">En el menú del navegador (⋮) elige <b>Instalar app</b> o <b>Añadir a pantalla de inicio</b>.</p>';
     return `<div class="card"><h2>📲 Instala la app del torneo</h2><div class="row" style="margin-bottom:8px"><img class="fx" src="${esc(own ? m.b.logo : DEF_LOGO)}" alt="" style="width:52px;height:52px;object-fit:contain;background:var(--bg);border-radius:12px;padding:5px"><p class="mut">${own ? `Tendrás <b>${esc(m.n)}</b> en tu pantalla de inicio, con su logotipo.` : 'Tendrás el torneo en tu pantalla de inicio.'}</p></div>${how}</div>`;
   }
   function headerFor(title, small, role, gear) {
@@ -1984,6 +2029,7 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
   }
   function tabsFor(list, cur) { $('#tabs').innerHTML = list.map(t => `<button data-o="tab" data-v="${t[0]}" class="${cur === t[0] ? 'a' : ''}"><b>${t[1]}</b>${t[2]}</button>`).join(''); }
   function leaveMode() {
+    if (TP.id) { const x = tAll()[TP.id]; if (isStandalone() && tOk(x)) { location.replace(TDIR + 't-' + TP.id); return; } location.replace('index.html'); return; }
     MODEF = null; SC.on = false; clearInterval(scPoll); clearInterval(scTick); clearInterval(orgPoll); orgPoll = null; ORG.on = false; CO.on = false; VW.on = false; clearInterval(viewPoll); viewPoll = null; clearInterval(coPoll); coPoll = null;
     const g = document.querySelector('header .ib'); if (g) { g.removeAttribute('data-o'); g.setAttribute('data-a', 'set'); g.style.display = ''; }
     const sm = document.querySelector('header .t small'); if (sm) sm.textContent = 'Creado con CupPlan360';
@@ -2050,7 +2096,7 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
   async function orgOpen() {
     const s = jget(ORGKEY);
     if (s && s.code && s.d) { ORG.msOk = false; ORG.seen = 0; ORG.dirty = !!s.dirty; ORG.ros = {}; ORG.lin = {}; ORG.ms = {}; ORG.code = s.code; ORG.rev = s.rev || 0; ORG.d = sanOrg(s.d); ORG.base = s.dirty ? String(s.b || '') : JSON.stringify(ORG.d); ORG.me = null; ORG.lg = []; ORG.lgTop = null; ORG.gd = Math.min(7, Math.max(0, parseInt(s.gd, 10) || 0)); ORG.fix = !s.d.pubcode || !s.d.matches; } else { ORG.code = ''; ORG.d = null; ORG.gd = 0; }
-    STATSLOCK = false; syncLock(); ORG.on = true; CO.on = false; clearInterval(coPoll); MODEF = orgRender; ORG.tab = ORG.gd ? GDT[ORG.gd - 1] : 'brand'; $('#wizbox').innerHTML = '';
+    STATSLOCK = false; syncLock(); ORG.on = true; CO.on = false; clearInterval(coPoll); MODEF = orgRender; ORG.tab = ORG.gd ? GDT[ORG.gd - 1] : orgHome(); $('#wizbox').innerHTML = '';
     if (ORG.d) brandApply(ORG.d.brand); orgRender();
     if (ORG.code) { const c0 = ORG.code; clearInterval(orgPoll); orgPoll = setInterval(orgTick, 20000); await orgSync(); if (ORG.on && ORG.code === c0) { if (ORG.fix || ORG.dirty) { ORG.fix = false; orgSave(); } orgPullRosters(); } }
   }
@@ -2088,14 +2134,15 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
     return `<div class="card"><h2>Nombre del torneo</h2><input id="o_name" value="${esc(ORG.d.name)}" maxlength="80"></div>
       <div class="card"><h2>Tu clave de organizador</h2><p class="mut" style="margin-bottom:6px">Guárdala bien y no la compartas. Si la pierdes no se puede recuperar.</p><div style="font-family:monospace;font-size:16px;word-break:break-all">${esc(ORG.code)}</div><button class="btn s g" data-o="cpcode" style="margin-top:8px">Copiar clave</button></div>`;
   }
+  const orgHome = () => ORG.d && ORG.d.pub === '1' && ORG.d.matches.length ? 'live' : 'brand';
   function vSum() {
-    return `<div class="card"><h2>Estado del torneo</h2>${orgSteps().filter(q => q.k !== 'start' && q.k !== 'brand').map(q => `<div class="mr" data-o="tab" data-v="${q.k}" style="cursor:pointer"><span>${q.i} <b>${q.t}</b></span><span class="mut">${q.done ? '✔ ' : ''}${esc(q.info)} ›</span></div>`).join('')}<button class="btn g" data-o="gdopen" style="margin-top:10px">Asistente paso a paso</button></div>`;
+    return `<div class="card"><h2>Estado del torneo</h2>${orgSteps().filter(q => q.k !== 'start' && q.k !== 'brand').map(q => `<div class="mr" data-o="tab" data-v="${q.k}" style="cursor:pointer"><span>${q.i} <b>${q.t}</b></span><span class="mut">${q.done ? '✔ ' : ''}${esc(q.info)} ›</span></div>`).join('')}${orgSteps().some(q => !q.done && !q.opt) ? '<button class="btn g" data-o="gdopen" style="margin-top:10px">Seguir con el asistente</button>' : ''}</div>`;
   }
   function orgRender() {
     document.body.classList.add('orgwide');
     if (!ORG.d) return orgWelcome();
     const d = ORG.d;
-    headerFor(d.name || 'Mi torneo', 'Organizador · CupPlan360', '🏆 Organizador', 'menu');
+    headerFor(d.name || 'Mi torneo', '🏆 Organizador', '', 'menu');
     if (ORG.gd) gdTabs(); else tabsFor([['brand', '🏆', 'Torneo'], ['cats', '🗂', 'Categorías'], ['teams', '👥', 'Equipos'], ['games', '📅', 'Partidos'], ['live', '📡', 'Seguimiento'], ['sc', '📝', 'Anotadores'], ['inv', '📤', 'Invitar']], ORG.tab);
     const ct = $('#tabs [data-v=cats]'); if (ct) ct.classList.toggle('big', ORG.tab !== 'cats');
     $('#main').innerHTML = (ORG.gd ? gdHead() : '') + ({ start: vStart, brand: vBrand, cats: vCats, teams: vTeams, games: vGames, live: vLive, sc: vSc, inv: vInv }[ORG.tab] || vBrand)() + `<div id="o_st" class="mut" style="text-align:center"></div><div class="foot">Creado con <b>CupPlan360</b> · Generated by <b>GpM1978</b> (${VERSION})${FOOTX}</div>`;
@@ -2129,7 +2176,7 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
     const was = jget(ORGKEY); if (was && was.code && was.code !== code && !confirm('En este dispositivo está abierto «' + ((was.d && was.d.name) || 'otro torneo') + '». Para volver a él necesitarás su clave de organizador. ¿Cambiar de torneo?')) return;
     try {
       const rows = await rpc('cp_org_get', { p_code: code }); if (!rows || !rows.length) throw new Error('Código incorrecto'); clearInterval(orgPoll); STATSLOCK = false; ORG.on = true; CO.on = false; SC.on = false; VW.on = false; clearInterval(coPoll); clearInterval(scPoll); clearInterval(viewPoll); MODEF = orgRender; $('#wizbox').innerHTML = '';
-      clearTimeout(orgTimer); ORG.saving = false; ORG.dirty = false; ORG.seen = Date.now(); ORG.msOk = false; ORG.ros = {}; ORG.lin = {}; ORG.ms = {}; ORG.code = code; ORG.gd = 0; ORG.tab = 'brand'; ORG.rev = Number(rows[0].rev) || 0; const had = rows[0].data && rows[0].data.pubcode; ORG.d = sanOrg(rows[0].data); ORG.d.name = ORG.d.name || clean(rows[0].name, 80); ORG.base = JSON.stringify(ORG.d); ORG.me = null; ORG.lg = []; ORG.lgTop = null; orgPersist(); syncLock(); if (!had) setTimeout(orgSave, 300); brandApply(ORG.d.brand); orgRender(); orgPullRosters(); clearInterval(orgPoll); orgPoll = setInterval(orgTick, 20000); toast('Torneo recuperado');
+      clearTimeout(orgTimer); ORG.saving = false; ORG.dirty = false; ORG.seen = Date.now(); ORG.msOk = false; ORG.ros = {}; ORG.lin = {}; ORG.ms = {}; ORG.code = code; ORG.gd = 0; ORG.tab = 'brand'; ORG.rev = Number(rows[0].rev) || 0; const had = rows[0].data && rows[0].data.pubcode; ORG.d = sanOrg(rows[0].data); ORG.d.name = ORG.d.name || clean(rows[0].name, 80); ORG.base = JSON.stringify(ORG.d); ORG.me = null; ORG.lg = []; ORG.lgTop = null; orgPersist(); syncLock(); if (!had) setTimeout(orgSave, 300); ORG.tab = orgHome(); brandApply(ORG.d.brand); orgRender(); orgPullRosters(); clearInterval(orgPoll); orgPoll = setInterval(orgTick, 20000); toast('Torneo abierto');
     } catch (e) { toast(e.message); }
   }
 
@@ -2137,7 +2184,7 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
   function swatch(p, cur) { return `<button class="pal" data-o="pal" data-v="${esc(p.id)}" style="border:2px solid ${cur ? 'var(--yel)' : 'var(--line)'};background:var(--c3);border-radius:14px;padding:8px;display:flex;align-items:center;gap:8px;text-align:left"><span style="display:flex"><i style="width:22px;height:22px;border-radius:50%;background:${p.b};border:1px solid #fff4"></i><i style="width:22px;height:22px;border-radius:50%;background:${p.a};margin-left:-8px;border:1px solid #fff4"></i></span><span style="font-size:12px;font-weight:700">${esc(p.n)}</span></button>`; }
   function vBrand() {
     const d = ORG.d, b = d.brand;
-    return `${ORG.gd ? '' : vSum() + `<div class="card"><h2>Nombre del torneo</h2><input id="o_name" value="${esc(d.name)}" maxlength="80"></div>` + orgsCard()}
+    return `${ORG.gd ? '' : vSum() + `<div class="card"><h2>Nombre del torneo</h2><input id="o_name" value="${esc(d.name)}" maxlength="80"></div>` + orgsCard() + instMode()}
     <div class="card"><h2>Logotipo</h2><div class="row" style="align-items:center"><div class="fx"><img src="${esc(b.logo || DEF_LOGO)}" alt="" style="width:72px;height:72px;object-fit:contain;background:var(--c3);border-radius:14px;padding:6px"></div><div><input id="o_logo" type="file" accept="image/png,image/jpeg,image/webp"><div class="mut" style="margin-top:4px">PNG o JPG. Mejor con fondo transparente y cuadrado.</div></div></div>${b.logo ? '<button class="btn s g" data-o="logoclear" style="margin-top:8px">Quitar logotipo</button><label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px"><input id="o_icon" type="checkbox" style="width:auto;min-height:0;margin-top:2px" ' + (b.ic === '0' ? '' : 'checked') + '> <span>Usarlo como icono de la app. Quien la instale desde tu invitación verá el logotipo y el nombre del torneo en su móvil.</span></label>' : ''}</div>
     <div class="card"><h2>Paleta de colores</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${PRESETS.map(p => swatch(p, b.id === p.id)).join('')}</div>
       <label style="margin-top:12px">Colores propios · fondo y acento</label><div class="row"><div><input id="o_cb" type="color" value="${esc(b.pal.b)}" style="padding:2px"></div><div><input id="o_ca" type="color" value="${esc(b.pal.a)}" style="padding:2px"></div></div>
@@ -2203,14 +2250,16 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
     if (t.locked) return `<span class="fbadge f">🔒 ${n} jug.</span>`;
     return n ? `<span class="fbadge f">✔ ${n} jug.</span>` : '<span class="fbadge l" style="background:#3b2a05;color:#ffd666">Sin plantilla</span>';
   }
+  const qfChips = (n, f) => `<div class="chips" style="margin-top:8px"><button class="chip ${QS.f ? '' : 'a'}" data-o="qf" data-v="">Todos · ${n}</button><button class="chip ${QS.f ? 'a' : ''}" data-o="qf" data-v="1">Sin plantilla · ${f}</button></div>`;
   function vTeams() {
     const d = ORG.d; if (!d.cats.length) return '<div class="card"><p class="mut">Primero crea al menos una categoría en la pestaña Categorías.</p></div>';
-    const fc = ORG.fcat && catOf(ORG.fcat) ? ORG.fcat : '', cats = d.cats.filter(c => !fc || c.id === fc);
-    let h = `<div class="card"><label style="margin-top:0">Categoría / modalidad</label><select id="o_fcat"><option value="">Todas</option>${d.cats.map(c => `<option value="${esc(c.id)}" ${c.id === fc ? 'selected' : ''}>${esc(c.n)} (${esc(c.mod)})</option>`).join('')}</select><div class="row" style="margin-top:8px"><button class="btn s" data-o="teamadd">+ Equipo</button><button class="btn s g" data-o="impopen">📥 Importar Excel</button><button class="btn s g" data-o="teambulk">+ Varios</button></div></div>`;
+    const fc = ORG.fcat && catOf(ORG.fcat) ? ORG.fcat : '', cats = d.cats.filter(c => !fc || c.id === fc), noR = t => { const q = rosOf(t.id); return !q || !q.data.players.length; }, falta = d.teams.filter(noR).length, big = d.teams.length > 30, busca = QS.t || QS.f;
+    let h = `<div class="card">${d.cats.length > 1 ? `<label style="margin-top:0">Categoría / modalidad</label><select id="o_fcat"><option value="">Todas</option>${d.cats.map(c => `<option value="${esc(c.id)}" ${c.id === fc ? 'selected' : ''}>${esc(c.n)} (${esc(c.mod)})</option>`).join('')}</select>` : ''}<div class="row" style="margin-top:8px"><button class="btn s" data-o="teamadd">+ Equipo</button><button class="btn s g" data-o="impopen">📥 Importar Excel</button><button class="btn s g" data-o="teambulk">+ Varios</button></div>${d.teams.length > 8 ? '<div style="margin-top:10px">' + qBox() + '</div>' + qfChips(d.teams.length, falta) : ''}</div>`;
     cats.forEach(c => {
-      const ts = d.teams.filter(t => t.cat === c.id).sort((a, b) => (a.g || 'Z').localeCompare(b.g || 'Z') || a.n.localeCompare(b.n));
-      h += `<div class="card"><h2>${esc(c.n)} · ${esc(c.mod)} · ${ts.length} equipos</h2>${ts.length ? ts.map(t => `<div class="mr" data-o="teamopen" data-id="${esc(t.id)}" style="cursor:pointer"><span><b>${esc(t.n)}</b><br><span class="mut">${t.g ? 'Grupo ' + esc(t.g) : 'Sin grupo'}</span></span>${status(t)}</div>`).join('') : '<p class="mut">Sin equipos.</p>'}${ts.length > 1 ? `<div class="row" style="margin-top:8px"><button class="btn s g" data-o="draw" data-id="${esc(c.id)}">🎲 Sorteo de grupos</button></div>` : ''}</div>`;
+      const all = d.teams.filter(t => t.cat === c.id), ts = all.filter(t => qHit(t.n) && (!QS.f || noR(t))).sort((a, b) => (a.g || 'Z').localeCompare(b.g || 'Z') || a.n.localeCompare(b.n)); if (busca && !ts.length) return;
+      h += fold('t:' + c.id + (busca ? ':q' : ''), !big || !!fc || !!busca, `${esc(c.n)} · ${esc(c.mod)} · ${ts.length} equipo${ts.length === 1 ? '' : 's'} <span class="mut">${all.length ? '· ' + all.filter(t => !noR(t)).length + ' con plantilla' : ''}</span>`, `${ts.length ? ts.map(t => `<div class="mr" data-o="teamopen" data-id="${esc(t.id)}" style="cursor:pointer"><span><b>${esc(t.n)}</b><br><span class="mut">${t.g ? 'Grupo ' + esc(t.g) : 'Sin grupo'}</span></span>${status(t)}</div>`).join('') : '<p class="mut">Sin equipos.</p>'}${all.length > 1 && !busca ? `<div class="row" style="margin-top:8px"><button class="btn s g" data-o="draw" data-id="${esc(c.id)}">🎲 Sorteo de grupos</button></div>` : ''}`);
     });
+    if (busca && !cats.some(c => d.teams.some(t => t.cat === c.id && qHit(t.n) && (!QS.f || noR(t))))) h += '<div class="card"><p class="mut">Ningún equipo coincide.</p></div>';
     h += `<div class="card"><h2>Plantillas</h2><p class="mut" style="margin-bottom:8px">Cuando todos hayan enviado la plantilla, ciérralas: los dorsales quedan fijos y solo tú podrás cambiarlos.</p><div class="row"><button class="btn s g" data-o="lockall" data-v="1">🔒 Cerrar todas</button><button class="btn s g" data-o="lockall" data-v="0">🔓 Abrir todas</button></div></div>`;
     return h;
   }
@@ -2401,15 +2450,16 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
   function vGames() {
     const d = ORG.d; if (!d.cats.length || !d.teams.length) return '<div class="card"><p class="mut">Primero crea categorías y equipos.</p></div>';
     if (!ORG.gcat || !catOf(ORG.gcat)) ORG.gcat = d.cats[0].id; const cid = ORG.gcat, ms = d.matches.filter(m => m.cat === cid);
-    let h = ORG.gd ? '' : orgPub();
+    let h = ORG.gd ? '' : d.pub === '1' ? fold('g:pub', false, '✔ Publicado <span class="mut">· enlace público y ajustes</span>', orgPub().replace(/^<div class="card"><h2>[^<]*<\/h2>/, '<div>')) : orgPub();
     h += `<div class="card"><label style="margin-top:0">Categoría / modalidad</label><select id="o_gcat">${d.cats.map(c => `<option value="${esc(c.id)}" ${c.id === cid ? 'selected' : ''}>${esc(c.n)} (${esc(c.mod)})</option>`).join('')}</select>
-      ${calShut('G') ? '' : '<div class="row" style="margin-top:8px"><button class="btn s g" data-o="mgen">Generar liguilla</button><button class="btn s g" data-o="madd">+ Partido</button></div>'}
+      ${(x => ms.length && !ORG.gd && x.trim() ? fold('g:tools', false, 'Crear partidos y repartir horarios', x, 'gt') : x)(`${calShut('G') ? '' : '<div class="row" style="margin-top:8px"><button class="btn s g" data-o="mgen">Generar liguilla</button><button class="btn s g" data-o="madd">+ Partido</button></div>'}
       ${calShut('E') || !ms.some(m => m.ph === 'G') ? '' : `<div class="row" style="margin-top:8px"><button class="btn s g" data-o="koopen">🏅 ${ms.some(m => m.ph === 'E') ? 'Rehacer la fase final' : 'Crear la fase final'}</button>${calShut('G') ? '<button class="btn s g" data-o="madd">+ Partido de eliminatoria</button>' : ''}</div>`}
-      ${calShut('G') && calShut('E') ? '' : `<div class="row" style="margin-top:8px"><button class="btn s g" data-o="calopen">Campos y días</button><button class="btn s ${ORG.d.matches.some(m => !m.d) ? '' : 'g'}" data-o="msched">Repartir horarios</button></div>`}
+      ${calShut('G') && calShut('E') ? '' : `<div class="row" style="margin-top:8px"><button class="btn s g" data-o="calopen">Campos y días</button><button class="btn s ${ORG.d.matches.some(m => !m.d) ? '' : 'g'}" data-o="msched">Repartir horarios</button></div>`}`)}
       ${ms.length ? '<button class="btn s g" data-o="reqopen" style="margin-top:8px;width:100%">Pedir alineaciones</button>' : ''}</div>` + tieCards(cid) + issuesCard();
+    if (d.matches.length) h += `<div class="row" style="margin-bottom:12px"><button class="btn s g" data-o="flgo" data-v="r">✅ Resultados</button><button class="btn s g" data-o="flgo" data-v="c">🏆 Clasificación</button></div>`;
     const dv = orgD(), scn = id => ((d.scorers || []).find(x => x.id === id) || {}).n || '';
     h += ms.length ? gamesHtml(dv, cid, { rowAttr: m => `data-o="mopen" data-id="${esc(m.id)}" style="cursor:pointer"`, extra: m => (m.fin === '1' || !m.h || !m.a) ? (m.fin === '1' ? '<br><span class="fbadge f">FINALIZADO</span>' + ((ORG.ms[m.id] || {}).inc ? ' <span class="mut">⚠ Con incidencias</span>' : '') : '') : `<br><span class="mut">${m.live ? '🔴 En directo · ' : m.lc === '1' ? '🔒 Alineaciones cerradas · ' : ''}${m.sc ? '📝 ' + esc(scn(m.sc)) + ' · ' : '<span style="color:#ffb3b3">Sin anotador</span> · '}Alineación: ${esc(tnm(d, m.h).slice(0, 12))} ${lineBadge(m, m.h)} · ${esc(tnm(d, m.a).slice(0, 12))} ${lineBadge(m, m.a)}${m.req === '1' ? ' · solicitada' : ''}</span>` }) : '<div class="card"><p class="mut">Esta categoría aún no tiene partidos. Usa «Generar liguilla» para crear los cruces de cada grupo, o «+ Partido» para añadirlos a mano.</p></div>';
-    return h + shutCard() + '<div class="card" style="background:none;border:0;padding:0"><h2 style="margin:6px 4px">Clasificación</h2></div>' + tableHtml(dv, cid, '');
+    return h + shutCard();
   }
   function rrPairs(ids) {
     const a = ids.slice(); if (a.length % 2) a.push(null); const n = a.length, rounds = [];
@@ -2424,7 +2474,7 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
   async function orgMe() {
     try { await orgVer(); if (!(ORG.sv >= 48)) { ORG.me = ME0; return; } const c = ORG.code, r = await rpc('cp_org_me', { p_code: c }); if (ORG.code !== c || !r) return; ORG.me = { main: !!r.main, inv: !!r.inv, del: !!r.del, who: clean(r.who, 60), orgs: (Array.isArray(r.orgs) ? r.orgs : []).slice(0, 20).map(x => ({ id: String(x.id || ''), n: clean(x.n, 40), inv: !!x.inv, del: !!x.del, me: !!x.me })).filter(x => ID.test(x.id)) }; if (ORG.on && ORG.tab === 'brand' && !busyEdit() && !$('#ov2').innerHTML) orgRender(); } catch (e) {}
   }
-  const orgLink = c => `${base()}#o=${c}&p=${ORG.d.brand.pal.b.slice(1)}-${ORG.d.brand.pal.a.slice(1)}`;
+  const orgLink = c => `${base()}index.html#o=${c}&p=${ORG.d.brand.pal.b.slice(1)}-${ORG.d.brand.pal.a.slice(1)}`;
   function orgsCard() {
     const m = ORG.me; if (!m && ORG.code && orgAsk !== ORG.code) { orgAsk = ORG.code; setTimeout(orgMe, 0); } if (!(ORG.sv >= 48) || !m) return ''; if (!m.inv && !m.main) return `<div class="card"><h2>Organizadores</h2><p class="mut">Eres organizador invitado: <b>${esc(m.who.slice(2))}</b>. Puedes configurar todo el torneo.${m.del ? '' : ' Borrarlo e invitar a otros solo puede hacerlo el organizador principal.'}</p></div>`;
     return `<div class="card"><h2>Organizadores</h2><p class="mut" style="margin-bottom:6px">Cada uno entra con su propio enlace y puede configurar el torneo como tú. Todo queda en el registro.</p>${m.orgs.map(x => `<div class="mr" ${(m.main || !(x.inv || x.del)) && !x.me ? `data-o="orged" data-id="${esc(x.id)}" style="cursor:pointer"` : ''}><span><b>${esc(x.n)}</b>${x.me ? ' (tú)' : ''}<br><span class="mut">${[x.inv ? 'puede invitar' : '', x.del ? 'puede borrar el torneo' : ''].filter(Boolean).join(' · ') || 'sin permisos especiales'}</span></span><span>${x.me ? '' : '›'}</span></div>`).join('') || '<p class="mut">De momento solo estás tú.</p>'}<button class="btn s g" data-o="orgadd" style="margin-top:8px">+ Invitar a un organizador</button></div>`;
@@ -2449,7 +2499,7 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
   const lgNew = () => (ORG.lg || []).filter(x => x.id > lgSeen() && x.who !== (ORG.me || ME0).who);
   async function lgPull() {
     if (!(ORG.sv >= 48) || !ORG.on) return; try { const c = ORG.code, r = (await rpc('cp_org_log', { p_code: c, p_imp: true }) || []).map(sanLg); if (ORG.code !== c) return; const top = ORG.lgTop, first = top == null; ORG.lg = r; ORG.lgTop = Math.max(top || 0, ...r.map(x => x.id));
-      if (!first) lgNew().filter(x => x.id > top).slice(0, 3).forEach(x => { const t = lgTx(x); toast('🔔 ' + t); try { if (window.Notification && Notification.permission === 'granted') new Notification(ORG.d.name || 'CupPlan360', { body: t }); } catch (e) {} }); lgBadge(); } catch (e) {}
+      if (!first) lgNew().filter(x => x.id > top).slice(0, 3).forEach(x => { const t = lgTx(x); toast('🔔 ' + t); try { if (window.Notification && Notification.permission === 'granted' && !puHas('o')) new Notification(ORG.d.name || 'CupPlan360', { body: t }); } catch (e) {} }); lgBadge(); } catch (e) {}
   }
   function lgBadge() { const b = $('#tabs [data-v=live]'), n = ORG.on && ORG.d ? lgNew().length : 0; if (!b) return; const o = b.querySelector('i'); if (o) o.remove(); if (n) b.querySelector('b').insertAdjacentHTML('beforeend', `<i style="font-style:normal;background:#ef4444;color:#fff;border-radius:9px;font-size:10px;padding:1px 5px;vertical-align:top;margin-left:2px">${n > 99 ? '99+' : n}</i>`); }
   const lgWho = w => w === 'o' ? 'Organizador principal' : w.startsWith('o:') ? w.slice(2) : w.startsWith('s:') ? (w.slice(2) || 'Anotador') + ' (anotador)' : 'Entrenador';
@@ -2723,9 +2773,9 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
   function reqMark() { let n = 0; reqList().forEach(m => { if (m.req !== '1') { m.req = '1'; n++; } }); orgSave(); orgRender(); reqSheet(); toast(n + ' partidos con la alineación pedida'); }
 
   // ---------- org: Seguimiento ----------
-  const FL = { q: 'all', d: '', f: '', c: '' };
-  const isoDay = x => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
-  const FQ = [['all', 'Todos', () => true], ['hoy', 'Hoy', m => m.d === isoDay(new Date())], ['live', '🔴 En juego', m => m.live], ['falta', 'Faltan alineaciones', m => !m.live && !played(m) && missOf(m).length], ['ok', 'Listos', m => !m.live && !played(m) && !missOf(m).length], ['fin', 'Finalizados', m => m.fin === '1'], ['sin', 'Sin anotador', m => !m.sc && !played(m)]];
+  const FL = { s: 'p', q: 'all', d: '', f: '', c: '', n: 40 };
+  function isoDay(x) { return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); }
+  const FQ = [['all', 'Por jugar', m => m.live || !played(m)], ['hoy', 'Hoy', m => m.d === isoDay(new Date()) && (m.live || !played(m))], ['live', '🔴 En juego', m => m.live], ['falta', 'Faltan alineaciones', m => !m.live && !played(m) && missOf(m).length], ['ok', 'Listos', m => !m.live && !played(m) && !missOf(m).length], ['sin', 'Sin anotador', m => !m.sc && !played(m)]];
   const lnDot = (m, t) => ORG.lin[m.id + '|' + t] ? '🟢' : '⚪';
   function flRow(D, m) {
     const sn = ((ORG.d.scorers || []).find(x => x.id === m.sc) || {}).n, pre = !m.live && !played(m), res = m.live ? `<b style="font-size:17px;color:#ff6b6b">${scTx(m)}</b><br><span class="mut">🔴 ${esc(liveTx(D, m))}</span>` : m.hg != null ? `<b style="font-size:17px">${scTx(m)}</b><br><span class="mut">${m.fin === '1' ? 'Final' : ''}</span>` : `<b>${esc(m.t || '—')}</b>`;
@@ -2734,12 +2784,18 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
   function vLive() {
     const D = orgD(), base = D.matches.filter(m => m.h && m.a); if (!base.length) return '<div class="card"><h2>📡 Seguimiento</h2><p class="mut">Aquí verás todos los partidos a la vez: qué alineaciones faltan, cuáles están en juego y cómo han quedado. Primero crea los partidos en «Partidos».</p></div>';
     const days = [...new Set(base.map(m => m.d).filter(Boolean))].sort(), fs = [...new Set(base.map(m => m.f).filter(Boolean))].sort(); if (FL.d && !days.includes(FL.d)) FL.d = ''; if (FL.f && !fs.includes(FL.f)) FL.f = ''; if (FL.c && !catOf(FL.c)) FL.c = '';
-    const l0 = base.filter(m => (!FL.d || m.d === FL.d) && (!FL.f || m.f === FL.f) && (!FL.c || m.cat === FL.c)), q = FQ.find(x => x[0] === FL.q) || FQ[0], L = l0.filter(q[2]).sort((a, b) => (b.live ? 1 : 0) - (a.live ? 1 : 0) || (mkey(a) < mkey(b) ? -1 : 1)), sel = (id, all, cur, o) => `<select id="${id}" aria-label="${all}"><option value="">${all}</option>${o.map(x => `<option value="${esc(x[0])}" ${x[0] === cur ? 'selected' : ''}>${esc(x[1])}</option>`).join('')}</select>`;
-    const vis = L.slice(0, 150), ds = [...new Set(vis.map(m => m.live ? '🔴' : m.d))];
-    return lgCard() + `<div class="card"><h2>📡 Seguimiento</h2><div class="chips">${FQ.map(x => { const n = l0.filter(x[2]).length; return n || x[0] === 'all' || x[0] === FL.q ? `<button class="chip ${x[0] === q[0] ? 'a' : ''}" data-o="flq" data-v="${x[0]}">${x[1]} · ${n}</button>` : ''; }).join('')}</div>
-      <div class="row" style="margin-top:10px"><div>${sel('fl_d', 'Todos los días', FL.d, days.map(x => [x, fmtDate(x)]))}</div><div>${sel('fl_f', 'Todos los campos', FL.f, fs.map(x => [x, x]))}</div></div>${ORG.d.cats.length > 1 ? `<div style="margin-top:8px">${sel('fl_c', 'Todas las categorías', FL.c, ORG.d.cats.map(c => [c.id, c.n]))}</div>` : ''}
-      <p class="mut" style="margin-top:8px">🟢 alineación enviada · ⚪ falta. Se actualiza solo cada 20 segundos.</p>${l0.some(FQ[3][2]) ? '<button class="btn s g" data-o="reqopen" style="margin-top:8px">Pedir alineaciones</button>' : ''}</div>
-      ${ds.map(d => `<div class="card"><h2>${d === '🔴' ? '🔴 En juego' : d ? esc(fmtDate(d)) : 'Sin fecha'}</h2>${vis.filter(m => (m.live ? '🔴' : m.d) === d).map(m => flRow(D, m)).join('')}</div>`).join('') || '<div class="card"><p class="mut">No hay partidos con ese filtro.</p></div>'}${L.length > 150 ? '<p class="mut" style="text-align:center">Se muestran los primeros 150. Filtra por día o campo para ver el resto.</p>' : ''}`;
+    const sel = (id, all, cur, o) => `<select id="${id}" aria-label="${all}"><option value="">${all}</option>${o.map(x => `<option value="${esc(x[0])}" ${x[0] === cur ? 'selected' : ''}>${esc(x[1])}</option>`).join('')}</select>`, news = lgNew().length, cats = ORG.d.cats;
+    const nt = lgCard() + puCard('o'), up = news ? nt : '', dn = news ? '' : nt, seg = `<div class="card"><div class="seg">${[['p', 'Partidos'], ['r', 'Resultados'], ['c', 'Clasificación']].map(x => `<button class="${FL.s === x[0] ? 'a' : ''}" data-o="flgo" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+    if (FL.s === 'c') {
+      const cid = catOf(FL.c) ? FL.c : (cats[0] || {}).id, gs = [...new Set(D.teams.filter(t => t.cat === cid).map(t => t.g).filter(Boolean))].sort(), ko = D.matches.some(m => m.cat === cid && m.ph === 'E');
+      return up + seg + catChips(cats, cid, '', 'flcat') + (gs.length > 2 || ko ? `<div class="chips" style="margin-top:8px">${gs.map(g => `<button class="chip" data-o="gojump" data-v="gr_${esc(g)}">Grupo ${esc(g)}</button>`).join('')}${ko ? '<button class="chip" data-o="gojump" data-v="ko_${esc(cid)}">🏅 Fase final</button>' : ''}</div>` : '') + '</div>' + tieCards(cid) + tableHtml(D, cid, '') + dn;
+    }
+    const nm = m => qHit(tnm(D, m.h)) || qHit(tnm(D, m.a)), l0 = base.filter(m => (!FL.d || m.d === FL.d) && (!FL.f || m.f === FL.f) && (!FL.c || m.cat === FL.c) && nm(m)), res = FL.s === 'r', q = FQ.find(x => x[0] === FL.q) || FQ[0], back = (a, b) => (mkey(a) < mkey(b) ? 1 : -1);
+    const L = res ? l0.filter(m => played(m) && !m.live).sort(back) : l0.filter(q[2]).sort((a, b) => (b.live ? 1 : 0) - (a.live ? 1 : 0) || -back(a, b)), vis = L.slice(0, FL.n), ds = [...new Set(vis.map(m => m.live ? '🔴' : m.d))];
+    return up + seg + catChips(cats, FL.c, 'Todas', 'flcat') + `<div style="margin-top:8px">${qBox()}</div><div class="row" style="margin-top:8px"><div>${sel('fl_d', 'Todos los días', FL.d, days.map(x => [x, fmtDate(x)]))}</div><div>${sel('fl_f', 'Todos los campos', FL.f, fs.map(x => [x, x]))}</div></div>`
+      + (res ? '' : `<div class="chips" style="margin-top:10px">${FQ.map(x => { const n = l0.filter(x[2]).length; return n || x[0] === 'all' || x[0] === FL.q ? `<button class="chip ${x[0] === q[0] ? 'a' : ''}" data-o="flq" data-v="${x[0]}">${x[1]} · ${n}</button>` : ''; }).join('')}</div><p class="mut" style="margin-top:8px">🟢 alineación enviada · ⚪ falta. Se actualiza solo.</p>${l0.some(FQ[3][2]) ? '<button class="btn s g" data-o="reqopen" style="margin-top:8px">Pedir alineaciones</button>' : ''}`) + '</div>'
+      + (ds.map(d => `<div class="card"><h2>${d === '🔴' ? '🔴 En juego' : d ? esc(fmtDate(d)) : 'Sin fecha'}</h2>${vis.filter(m => (m.live ? '🔴' : m.d) === d).map(m => flRow(D, m)).join('')}</div>`).join('') || `<div class="card"><p class="mut">${QS.t || FL.d || FL.f || FL.c ? 'No hay partidos con ese filtro.' : res ? 'Todavía no hay resultados.' : 'No queda ningún partido por jugar.'}</p></div>`)
+      + (L.length > FL.n ? `<button class="btn g" data-o="flmore" style="margin-bottom:12px">Ver más · quedan ${L.length - FL.n}</button>` : '') + dn;
   }
   function flSheet(id) {
     const D = orgD(), m = D.matches.find(x => x.id === id); if (!m) return; const raw = ORG.d.matches.find(x => x.id === id), inc = (ORG.ms[id] || {}).inc;
@@ -2747,7 +2803,7 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
     sheet2(detailHtml(D, m) + `<div class="card"><h2>Alineaciones${m.lc === '1' ? ' · 🔒 cerradas' : ''}</h2>${ln(m.h)}${ln(m.a)}${played(m) ? '' : remBtns(raw)}</div>${inc ? `<div class="card"><h2>Incidencias del anotador</h2><p style="white-space:pre-wrap">${esc(inc)}</p></div>` : ''}<button class="btn g" data-o="mopen" data-id="${esc(id)}">Mover el partido o cambiar el anotador</button>${ORG.sv >= 48 ? `<button class="btn g" data-o="lgm" data-id="${esc(id)}" style="margin-top:8px">Ver los cambios de este partido</button>` : ''}`);
   }
   function liveClick(a, b, id, v) {
-    if (a === 'flq') { FL.q = v; orgRender(); } else if (a === 'flopen') flSheet(id);
+    if (a === 'flq') { FL.q = v; FL.n = 40; orgRender(); } else if (a === 'flgo') { FL.s = ['p', 'r', 'c'].includes(v) ? v : 'p'; FL.n = 40; if (ORG.tab === 'games') { FL.c = ORG.gcat; ORG.tab = 'live'; } orgRender(); window.scrollTo(0, 0); } else if (a === 'flcat') { const x = (b.parentElement || {}).scrollLeft || 0; FL.c = v; FL.n = 40; orgRender(); const e = document.querySelector('.hs'); if (e) e.scrollLeft = x; } else if (a === 'flmore') { FL.n += 60; orgRender(); } else if (a === 'qf') { QS.f = v; orgRender(); } else if (a === 'flopen') flSheet(id);
     else if (a === 'calopen') calOpen(v === '1'); else if (a === 'calsave') calSave();
     else if (a === 'cfadd') { calRead(); let k = CAL.f.length + 1; while (CAL.f.some(f => f.n === 'Campo ' + k)) k++; if (CAL.f.length < 40) CAL.f.push({ id: rid('f'), n: 'Campo ' + k, mods: modsIn() }); calSheet(); }
     else if (a === 'cfdel') { calRead(); CAL.f.splice(+v, 1); calSheet(); }
@@ -2829,8 +2885,10 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
   const msgFor = t => (ORG.d.msg || DEFMSG).replace(/\{equipo\}/g, () => t.n).replace(/\{torneo\}/g, () => ORG.d.name || 'el torneo') + '\n' + link(t);
   function vInv() {
     const d = ORG.d; if (!d.teams.length) return (ORG.gd ? orgPub() : '') + '<div class="card"><p class="mut">Añade equipos para poder enviar las invitaciones.</p></div>';
-    return (ORG.gd ? orgPub() : '') + `<div class="card"><h2>Mensaje</h2><textarea id="o_msg" style="min-height:90px" maxlength="400">${esc(d.msg || DEFMSG)}</textarea><div class="mut" style="margin-top:4px">Usa {equipo} y {torneo}. El enlace se añade solo, e incluye tu logotipo y colores.</div></div>`
-      + d.cats.map(c => { const ts = d.teams.filter(t => t.cat === c.id); return ts.length ? `<div class="card"><h2>${esc(c.n)}</h2>${ts.map(t => `<div class="mr"><span><b>${esc(t.n)}</b><br>${status(t)}</span><span class="row" style="gap:6px;flex:none"><button class="btn s" data-o="wa" data-id="${esc(t.id)}">WhatsApp</button><button class="btn s g" data-o="cp" data-id="${esc(t.id)}">Copiar</button></span></div>`).join('')}</div>` : ''; }).join('')
+    const noR = t => { const q = rosOf(t.id); return !q || !q.data.players.length; }, big = d.teams.length > 30, busca = QS.t || QS.f, hit = t => qHit(t.n) && (!QS.f || noR(t));
+    return (ORG.gd ? orgPub() : '') + `<div class="card"><h2>Invitar a los equipos</h2><p class="mut" style="margin-bottom:8px">Envía a cada equipo su enlace: con él su entrenador crea la plantilla y manda las alineaciones.</p>${d.teams.length > 8 ? qBox() + qfChips(d.teams.length, d.teams.filter(noR).length) : ''}</div>`
+      + fold('i:msg', !big, 'Mensaje de la invitación', `<textarea id="o_msg" style="min-height:90px" maxlength="400">${esc(d.msg || DEFMSG)}</textarea><div class="mut" style="margin-top:4px">Usa {equipo} y {torneo}. El enlace se añade solo, e incluye tu logotipo y colores.</div>`)
+      + d.cats.map(c => { const all = d.teams.filter(t => t.cat === c.id), ts = all.filter(hit); return ts.length ? fold('i:' + c.id + (busca ? ':q' : ''), !big || !!busca, `${esc(c.n)} · ${ts.length} equipo${ts.length === 1 ? '' : 's'} <span class="mut">· ${all.filter(t => !noR(t)).length} con plantilla</span>`, ts.map(t => `<div class="mr"><span><b>${esc(t.n)}</b><br>${status(t)}</span><span class="row" style="gap:6px;flex:none"><button class="btn s" data-o="wa" data-id="${esc(t.id)}">WhatsApp</button><button class="btn s g" data-o="cp" data-id="${esc(t.id)}">Copiar</button></span></div>`).join('')) : ''; }).join('')
       + '<button class="btn g" data-o="cpall">Copiar todos los enlaces</button>';
   }
   const copy = (txt, ok) => (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast(ok || 'Copiado'), () => { prompt('Copia el texto:', txt); });
@@ -2883,7 +2941,7 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
   function coStatus() { const el = $('#c_st'); if (!el) return; const dups = coDups(); el.className = (CO.err || dups.size) ? 'warn' : 'mut'; el.textContent = dups.size ? '⚠ Dorsal repetido: ' + [...dups].join(', ') + '. No se enviará hasta corregirlo.' : CO.err ? '⚠ ' + CO.err + (CO.dirty ? '. Pendiente de enviar.' : '') : CO.dirty ? '⏳ Enviando…' : (CO.at ? '✔ Enviado al organizador a las ' + hhmm(CO.at) : (CO.data.players.length ? '✔ Guardado' : '')); }
   function coDups() { const s = new Set(), d = new Set(); CO.data.players.forEach(p => { if (!p.num) return; if (s.has(p.num)) d.add(p.num); s.add(p.num); }); return d; }
   function coRender() {
-    headerFor(CO.tname || 'Torneo', (CO.team.n ? CO.team.n + ' · ' : '') + 'Creado con CupPlan360', '🏟 Cuerpo técnico', 'menu');
+    headerFor(CO.tname || 'Torneo', '🏟 Cuerpo técnico' + (CO.team.n ? ' · ' + CO.team.n : ''), '', 'menu');
     tabsFor([['team', '🏟', 'Mi equipo'], ['roster', '👥', 'Plantilla'], ['games', '📅', 'Partidos'], ['table', '🏆', 'Clasificación'], ['app', '⏱', 'Minutos']], CO.tab);
     if (CO.bad) { $('#main').innerHTML = '<div class="card"><h2>Enlace no válido</h2><p class="mut" style="margin-bottom:8px">Este enlace ya no funciona. Pide uno nuevo al organizador del torneo.</p><button class="btn g" data-o="coforget">Salir de este torneo</button></div>'; return; }
     if (!CO.team.id && !CO.tname) { $('#main').innerHTML = `<div class="card"><p class="mut">${CO.err ? '⚠ ' + esc(CO.err) : 'Cargando tu equipo…'}</p></div>`; return; }
@@ -2896,7 +2954,7 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
       <div class="card"><h2>Plantilla</h2><p class="mut" style="margin-bottom:8px">${CO.locked ? '🔒 Cerrada por el organizador.' : n ? '✔ ' + n + ' jugadores enviados. Puedes cambiarlos hasta que el organizador cierre las plantillas.' : 'Todavía no has enviado la plantilla. Los dorsales son fijos para todo el torneo.'}</p><button class="btn" data-o="cotab" data-v="roster">${n ? 'Ver / editar la plantilla' : 'Crear la plantilla'}</button></div>
       <div class="card"><h2>Cuerpo técnico</h2>${CO.data.staff.map((s, i) => `<div class="row" style="margin-bottom:6px"><div><input data-si="${i}" data-sf="n" value="${esc(s.n)}" maxlength="40" placeholder="Nombre" ${CO.locked ? 'disabled' : ''}></div><div><select data-si="${i}" data-sf="r" ${CO.locked ? 'disabled' : ''}>${ROLES.map(r => `<option ${r === s.r ? 'selected' : ''}>${r}</option>`).join('')}</select></div>${CO.locked ? '' : `<div class="fx"><button class="btn s r" data-o="staffdel" data-v="${i}">✕</button></div>`}</div>`).join('') || '<p class="mut">Añade a las personas del cuerpo técnico.</p>'}${CO.locked ? '' : '<button class="btn s g" data-o="staffadd" style="margin-top:6px">+ Añadir persona</button>'}</div>
       ${CO.pub ? `<div class="card"><h2>Seguimiento para las familias</h2><p class="mut" style="margin-bottom:8px">Un enlace para ver todos los partidos, horarios, resultados, goleadores y clasificaciones de todo el torneo.</p><div class="row"><button class="btn s" data-o="copubwa">WhatsApp</button><button class="btn s g" data-o="copubcp">Copiar enlace</button></div></div>` : ''}
-      ${window.Notification && Notification.permission === 'default' ? `<div class="card"><h2>Avisos</h2><p class="mut" style="margin-bottom:8px">Activa los avisos para recibir el recordatorio de la alineación 15 minutos antes de cada partido (con la app abierta).</p><button class="btn s g" data-o="conotif">Activar avisos</button></div>` : ''}
+      ${puCard('t') || (window.Notification && Notification.permission === 'default' ? `<div class="card"><h2>Avisos</h2><p class="mut" style="margin-bottom:8px">Activa los avisos para recibir el recordatorio de la alineación 15 minutos antes de cada partido (con la app abierta).</p><button class="btn s g" data-o="conotif">Activar avisos</button></div>` : '')}
       <div class="card"><h2>Compartir con mi cuerpo técnico</h2><p class="mut" style="margin-bottom:8px">Quien reciba este enlace gestiona la plantilla de tu equipo en el torneo, igual que tú y bajo tu responsabilidad. El enlace es exclusivo de tu equipo: dáselo solo a tu cuerpo técnico.</p><div class="row"><button class="btn s g" data-o="coshare">WhatsApp</button><button class="btn s g" data-o="cocopy">Copiar enlace</button></div></div>` + instMode();
   }
   const kickAt = m => { if (!m.d || !m.t) return null; const x = new Date(m.d + 'T' + m.t + ':00'); return isNaN(x) ? null : x; };
@@ -2916,7 +2974,7 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
   const coBtns = m => `<br><span class="row" style="margin-top:6px"><button class="btn s ${CO.lin[m.id] && !CO.dr[m.id] ? 'g' : ''}" data-o="lnopen" data-id="${esc(m.id)}">📋 Alineación</button><button class="btn s g" data-o="costatm" data-id="${esc(m.id)}">⏱ Minutos y cambios</button></span>`;
   function coNextCard() { const L = myNext().slice(0, 3); return L.length ? `<div class="card"><h2>Tus próximos partidos</h2>${L.map(m => `<div class="mr"><span style="flex:1"><b>${esc(tnm(PUB, m.h))} – ${esc(tnm(PUB, m.a))}</b><br><span class="mut">${[m.d ? fmtDate(m.d) : 'Sin fecha', m.t, m.f].filter(Boolean).map(esc).join(' · ')}</span>${lnBadge(m)}${coBtns(m)}</span></div>`).join('')}</div>` : ''; }
   function remindCheck() {
-    remindList().forEach(x => { if (CO.rem[x.m.id]) return; CO.rem[x.m.id] = 1; const t = `Faltan ${Math.max(x.min, 0)} min para ${tnm(PUB, x.m.h, x.m.hl)} – ${tnm(PUB, x.m.a, x.m.al)}. Revisa la alineación.`; toast('⏰ ' + t); try { if (window.Notification && Notification.permission === 'granted') new Notification('CupPlan360', { body: t }); } catch (e) {} });
+    remindList().forEach(x => { if (CO.rem[x.m.id]) return; CO.rem[x.m.id] = 1; const t = `Faltan ${Math.max(x.min, 0)} min para ${tnm(PUB, x.m.h, x.m.hl)} – ${tnm(PUB, x.m.a, x.m.al)}. Revisa la alineación.`; toast('⏰ ' + t); try { if (window.Notification && Notification.permission === 'granted' && !puHas('t')) new Notification('CupPlan360', { body: t }); } catch (e) {} });
   }
   function vCoGames(tab) {
     const me = CO.team.id; if (CO.v.team === undefined) CO.v.team = me; CO.v.tab = tab;
@@ -3002,11 +3060,79 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
     sheet2(`<h3>Torneo · ajustes</h3><p class="mut" style="margin-bottom:10px">Aquí gestionas la plantilla y las alineaciones de tu equipo en el torneo y ves resultados y clasificaciones. Tus estadísticas y minutos son privados y están en Estadísticas. Solo el organizador configura el torneo.</p><button class="btn r" data-o="coforget" style="margin-top:8px">Salir de este torneo en este dispositivo</button>`);
   }
 
+  // ---------- avisos en el móvil con la app cerrada ----------
+  // En el dispositivo se guarda qué avisos hay activos y con qué acceso; el servidor guarda la dirección de envío del navegador
+  const PUKEY = 'cupplan_push_v1', PU = { key: null, asked: false, seen: {}, kind: '', busy: false };
+  const PUT = { o: [['fix', 'Actas corregidas después del final'], ['reopen', 'Partidos reabiertos'], ['inc', 'Incidencias que apunta el anotador']], s: [['line', 'Cerrar las alineaciones, 15 minutos antes'], ['mov', 'Partidos nuevos y cambios de horario o campo']],
+    t: [['line', 'Enviar la alineación, si falta o te la piden'], ['mov', 'Cambios de día, hora o campo de tus partidos']], p: [['start', 'Empieza el partido'], ['goal', 'Goles'], ['end', 'Final y resultado']] };
+  const PUX = { o: 'Te llegan aunque tengas la app cerrada: actas corregidas, partidos reabiertos e incidencias.', s: 'Te avisamos para cerrar las alineaciones y cuando cambian tus partidos, aunque tengas la app cerrada.', t: 'Te avisamos si falta tu alineación o cambia un partido, aunque tengas la app cerrada.', p: 'Elige un equipo y te avisamos del inicio, los goles y el final de sus partidos, aunque tengas la app cerrada.' };
+  const puCode = k => ({ o: ORG.code, t: CO.code, s: SC.code, p: PUB.code })[k] || '';
+  const puAll = () => { const q = jget(PUKEY); return q && typeof q === 'object' && !Array.isArray(q) ? q : {}; };
+  const puFind = k => { const q = puAll(), c = puCode(k), id = Object.keys(q).find(x => x[0] === k && q[x] && q[x].c === c); return c && id ? Object.assign({ id }, q[id]) : null; };
+  const puHas = k => !!puFind(k) && !!window.Notification && Notification.permission === 'granted';
+  const puPut = (id, x) => { const q = puAll(); if (x) q[id] = x; else delete q[id]; jset(PUKEY, q); };
+  const puCan = () => 'serviceWorker' in navigator && 'PushManager' in window && !!window.Notification && location.protocol !== 'file:';
+  const puDraw = () => { if (MODEF && !busyEdit()) MODEF(); };
+  async function puKey() { if (PU.asked) return; PU.asked = true; try { const k = await rpc('cp_push_key', {}); PU.key = typeof k === 'string' && /^[A-Za-z0-9_-]{80,100}$/.test(k) ? k : ''; } catch (e) { PU.key = ''; if (/conexi/i.test(e.message)) setTimeout(() => { PU.asked = false; }, 30000); } if (PU.key) puDraw(); }
+  function puCard(k) {
+    puKey(); if (!PU.key) return ''; const on = puFind(k), H = (t, b) => `<div class="card"><h2>🔔 Avisos en el móvil</h2><p class="mut">${t}</p>${b || ''}</div>`;
+    if (!puCan()) return isIOS() && !isStandalone() ? H('En iPhone y iPad los avisos solo funcionan con la app instalada: ábrela en <b>Safari</b>, pulsa <b>Compartir</b> y <b>Añadir a pantalla de inicio</b>. Después actívalos desde la app instalada.') : '';
+    if (Notification.permission === 'denied') return H('Los avisos están bloqueados en este dispositivo. Para recibirlos, permite las notificaciones de esta página en los ajustes del navegador y vuelve a abrirla.');
+    if (on) puSync(k, on);
+    if (puHas(k)) return H('✔ Activados en este dispositivo: ' + esc(PUT[k].filter(x => (on.tp || []).includes(x[0])).map(x => x[1].toLowerCase()).join('; ')) + (k === 'p' ? '. ' + esc((on.tm || []).map(i => (PUB.teams.find(t => t.id === i) || {}).n).filter(Boolean).join(', ')) : '') + '.', `<div class="row" style="margin-top:8px"><button class="btn s g" data-o="puopen" data-v="${k}">Cambiar los avisos</button></div>`);
+    return H(PUX[k], `<button class="btn s" data-o="puopen" data-v="${k}" style="margin-top:8px">Activar avisos</button>`);
+  }
+  function puSheet(k) {
+    PU.kind = k; const on = puFind(k), ck = (n, v, t, c) => `<label style="display:flex;gap:10px;align-items:center;margin:0;padding:9px 0;font-size:15px;color:inherit"><input type="checkbox" data-${n}="${esc(v)}" ${c ? 'checked' : ''} style="width:20px;height:20px;flex:none"> ${esc(t)}</label>`;
+    let tm = ''; if (k === 'p') { const sel = on ? on.tm || [] : [VW.team]; tm = '<h2 style="margin-top:14px">¿De qué equipos?</h2>' + PUB.cats.map(c => { const ts = PUB.teams.filter(t => t.cat === c.id).sort((a, b) => a.n.localeCompare(b.n)); return ts.length ? `<details ${ts.some(t => sel.includes(t.id)) || PUB.cats.length === 1 ? 'open' : ''}><summary style="padding:8px 0;cursor:pointer"><b>${esc(c.n)}</b></summary>${ts.map(t => ck('pum', t.id, t.n, sel.includes(t.id))).join('')}</details>` : ''; }).join(''); }
+    sheet2(`<h3>Avisos en este dispositivo</h3><h2 style="margin-top:10px">¿De qué quieres avisos?</h2>${PUT[k].map(x => ck('put', x[0], x[1], !on || (on.tp || []).includes(x[0]))).join('')}${tm}<button class="btn" data-o="pusave" style="margin-top:12px">${on ? 'Guardar' : 'Activar avisos'}</button>${on ? '<button class="btn g" data-o="puoff" style="margin-top:8px">Desactivar los avisos</button>' : '<p class="mut" style="margin-top:8px">El móvil te pedirá permiso. Pueden tardar un minuto en llegar y necesitas conexión.</p>'}`);
+  }
+  const puB64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - s.length % 4) % 4)), c => c.charCodeAt(0));
+  async function puSub() {   // dirección de envío de este navegador, con la clave actual
+    const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((a, b) => setTimeout(() => b(new Error('La app no está lista. Recárgala y prueba otra vez')), 8000))]), key = puB64(PU.key); let s = await reg.pushManager.getSubscription();
+    if (s) { const o = s.options && s.options.applicationServerKey; if (o && String(new Uint8Array(o)) !== String(key)) { await s.unsubscribe(); s = null; } }
+    return s || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+  }
+  async function puSend(k, code, tp, tm) { const s = (await puSub()).toJSON(), id = await rpc('cp_push_set', { p_kind: k, p_code: code, p_sub: { endpoint: s.endpoint, keys: { p256dh: s.keys.p256dh, auth: s.keys.auth } }, p_topics: tp, p_teams: tm }); if (!/^[0-9a-f]{8}$/.test(id)) throw new Error('Error del servidor'); puPut(k + '.' + id, { c: code, tp, tm, e: hash8(s.endpoint), at: Date.now() }); if (TP.id && window.caches) { try { await (await caches.open('marca360')).put(location.origin + TDIR + 'marca/av-' + k + '.' + id, new Response('t-' + TP.id)); } catch (e) {} } }
+  async function puSave() {
+    if (PU.busy) return; const k = PU.kind, code = puCode(k), v = n => [...document.querySelectorAll(`#ov2 [data-${n}]:checked`)].map(x => x.dataset[n]), tp = v('put'), tm = v('pum').slice(0, 20);
+    if (!tp.length) { toast('Marca al menos un aviso'); return; } if (k === 'p' && !tm.length) { toast('Elige al menos un equipo'); return; }
+    PU.busy = true;
+    try {
+      const p = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+      if (p !== 'granted') { closeSheet2(); toast('Sin permiso no se pueden enviar avisos'); puDraw(); return; }
+      await puSend(k, code, tp, tm); closeSheet2(); toast('Avisos activados'); puDraw();
+    } catch (e) { toast(/demasiados avisos/.test(e.message) ? 'Hay demasiados dispositivos con avisos. Prueba más tarde' : /push service|registration failed|AbortError/i.test(e.name + e.message) ? 'Este navegador no puede recibir avisos' : e.message); } finally { PU.busy = false; }
+  }
+  async function puOff(k) {
+    const on = puFind(k); if (!on) return; puPut(on.id, null);
+    try { const reg = await navigator.serviceWorker.getRegistration(), s = reg && await reg.pushManager.getSubscription(); if (s) { await rpc('cp_push_off', { p_kind: k, p_code: on.c, p_endpoint: s.endpoint }).catch(() => {}); if (!Object.keys(puAll()).length) await s.unsubscribe(); } } catch (e) {}
+  }
+  // Una vez por sesión: el navegador puede haber cambiado su dirección o la persona haber quitado el permiso
+  async function puSync(k, on) {
+    if (PU.seen[on.id]) return; PU.seen[on.id] = 1; if (Notification.permission !== 'granted') { puPut(on.id, null); return; }
+    try { const s = await puSub(); if (hash8(s.endpoint) !== on.e || Date.now() - (on.at || 0) > 7 * 864e5) await puSend(k, on.c, on.tp || [], on.tm || []); } catch (e) { if (/Código incorrecto/.test(e.message)) puPut(on.id, null); }
+  }
+  // Al tocar un aviso se abre la app en el perfil y torneo de ese aviso
+  function puGo(v) {
+    const x = /^([otsp])\.([0-9a-f]{8})$/.test(String(v || '')) && puAll()[v], k = x && v[0]; if (!x || !/^[A-Za-z0-9]{8,64}$/.test(x.c || '')) return false;
+    const now = ORG.on ? 'o' : CO.on ? 't' : SC.on ? 's' : VW.on ? 'p' : '';
+    if (now === k && puCode(k) === x.c) { if (k === 'o' && ORG.d && !ORG.gd && !busyEdit()) { ORG.tab = 'live'; orgRender(); } return true; }
+    if (now && (now === 's' || now === 'o' && ORG.dirty || busyEdit())) return true;   // no sacar a nadie de lo que está haciendo
+    SC.on = false; VW.on = false; clearInterval(scPoll); clearInterval(viewPoll); closeSheet2();
+    if (k === 'o') { const s = jget(ORGKEY), go = () => { if (ORG.on && ORG.d && !ORG.gd) { ORG.tab = 'live'; orgRender(); } }; if (s && s.code === x.c) { orgOpen(); go(); } else orgEnter(x.c).then(go); } else if (k === 't') coStart(x.c); else if (k === 's') scStart(x.c); else viewStart(x.c);
+    return true;
+  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.av) puGo(e.data.av); });
+
   // ====================================================================
   // EVENTOS
   // ====================================================================
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-o]'); if (!b) return; const a = b.dataset.o, id = b.dataset.id, v = b.dataset.v;
+    if (a === 'puopen') { if (PUT[v]) puSheet(v); return; } if (a === 'pusave') { puSave(); return; } if (a === 'puoff') { puOff(PU.kind).then(() => { closeSheet2(); toast('Avisos desactivados'); puDraw(); }); return; }
+    if (a === 'vwopen') { const q = jget(VWKEY); if (q && q.k) viewStart(q.k); return; } if (a === 'vwpick') { VW.cat = v; VW.team = id; QS.t = ''; vwKeep(); blurAct(); viewRender(); return; } if (a === 'qclr') { QS.t = ''; if (MODEF) MODEF(); return; } if (a === 'gojump') { const x = document.getElementById(v); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (a === 'tapp') { const x = tNow(); if (x) { const u = TDIR + 't-' + tId(x) + tHash(x); if (isStandalone()) window.open(u, '_blank'); else location.href = u; } return; }
     if (a === 'mdet') { const D = ORG.on ? orgD() : (SC.on ? SC.D : PUB), m = D.matches.find(x => x.id === id); if (m) sheet2(detailHtml(D, m)); return; }
     if (a === 'orgopen') { orgOpen(); return; }
     if (a === 'orgnew' || a === 'orghave') { ORG.have = a === 'orghave'; orgOpen(); return; }
@@ -3025,7 +3151,7 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
     if (a === 'anreopen2') { const q = jget(SCKEY); if (q && q.code) scStart(q.code); return; }
     if (a === 'coopen') { const s = jget(COKEY); if (s && s.code) coStart(s.code); return; }
     if (a === 'exit') { leaveMode(); return; }
-    if (a === 'tab') { if (v === 'x') { leaveMode(); return; } closeSheet2(); if (SC.on) { SC.mid = ''; SC.tab = v; MODEF(); return; } if (VW.on) VW.tab = v; else if (ORG.on) ORG.tab = v; else CO.tab = v; if (v === 'app') { coToStats(); return; } MODEF(); return; }
+    if (a === 'tab') { if (v === 'x') { leaveMode(); return; } QS.t = ''; QS.f = ''; closeSheet2(); if (SC.on) { SC.mid = ''; SC.tab = v; MODEF(); return; } if (VW.on) VW.tab = v; else if (ORG.on) ORG.tab = v; else CO.tab = v; if (v === 'app') { coToStats(); return; } MODEF(); return; }
     if (a === 'menu') { if (SC.on) { scMenu(); return; } if (ORG.on) { if (!ORG.d) { leaveMode(); return; } orgMenu(); } else coMenu(); return; }
     if (ORG.on) {
       if (a === 'genkey') { const i = $('#o_nk'); if (i) i.value = genKey(); return; }
@@ -3079,8 +3205,8 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
       else if (a === 'cp') { const t = ORG.d.teams.find(x => x.id === id); if (t) copy(msgFor(t), 'Mensaje con enlace copiado'); }
       else if (a === 'cpall') copy(ORG.d.teams.map(t => t.n + ' (' + ((catOf(t.cat) || {}).n || '') + '): ' + link(t)).join('\n'), 'Enlaces copiados');
       else if (a === 'cpcode') copy(ORG.code, 'Código copiado');
-      else if (a === 'orgwipe') { if (confirm('Se borrará el torneo, los equipos y todas las plantillas de la nube. No se puede deshacer. ¿Continuar?')) rpc('cp_org_wipe', { p_code: ORG.code }).then(() => { jset(ORGKEY, null); ORG.code = ''; ORG.d = null; closeSheet2(); toast('Torneo borrado'); leaveMode(); }, er => toast(orgErr(er))); }
-      else if (a === 'orgforget') { if (confirm('Se quitará el torneo de este dispositivo (seguirá en la nube). Asegúrate de tener tu código de organizador.')) { jset(ORGKEY, null); ORG.code = ''; ORG.d = null; closeSheet2(); leaveMode(); } }
+      else if (a === 'orgwipe') { if (confirm('Se borrará el torneo, los equipos y todas las plantillas de la nube. No se puede deshacer. ¿Continuar?')) rpc('cp_org_wipe', { p_code: ORG.code }).then(() => { tDrop(); puOff('o'); jset(ORGKEY, null); ORG.code = ''; ORG.d = null; closeSheet2(); toast('Torneo borrado'); leaveMode(); }, er => toast(orgErr(er))); }
+      else if (a === 'orgforget') { if (confirm('Se quitará el torneo de este dispositivo (seguirá en la nube). Asegúrate de tener tu código de organizador.')) { tDrop(); puOff('o'); jset(ORGKEY, null); ORG.code = ''; ORG.d = null; closeSheet2(); leaveMode(); } }
       return;
     }
     if (CO.on) {
@@ -3101,7 +3227,7 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
       else if (a === 'cocopy') copy(coLink(), 'Enlace copiado');
       else if (a === 'staffadd') { if (CO.data.staff.length < 20) { CO.data.staff.push({ n: '', r: 'Entrenador' }); coSave(); coRender(); } }
       else if (a === 'staffdel') { CO.data.staff.splice(+v, 1); coSave(); coRender(); }
-      else if (a === 'coforget') { if (confirm('Dejarás de ver este torneo en este dispositivo. Tu plantilla sigue enviada al organizador.')) { jset(COKEY, null); jset(LNKEY, null); CO.dr = {}; CO.code = ''; closeSheet2(); leaveMode(); } }
+      else if (a === 'coforget') { if (confirm('Dejarás de ver este torneo en este dispositivo. Tu plantilla sigue enviada al organizador.')) { tDrop(); puOff('t'); jset(COKEY, null); jset(LNKEY, null); CO.dr = {}; CO.code = ''; closeSheet2(); leaveMode(); } }
     }
   });
   document.addEventListener('change', e => {
@@ -3114,7 +3240,7 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
       else if (t.id === 'o_fcat') { ORG.fcat = t.value; orgRender(); }
       else if (t.id === 'o_msg') { ORG.d.msg = clean(t.value, 400); orgSave(); }
     }
-    if (t.id === 'v_cat' || t.id === 'v_team') { const st = VW.on ? VW : (CO.on ? CO.v : (SC.on ? SC.v : null)); if (st && MODEF) { if (t.id === 'v_cat') { st.cat = t.value; st.team = VW.on ? '' : ''; } else st.team = t.value; MODEF(); } return; }
+    if (t.id === 'v_cat' || t.id === 'v_team') { const st = VW.on ? VW : (CO.on ? CO.v : (SC.on ? SC.v : null)); if (st && MODEF) { if (t.id === 'v_cat') { st.cat = t.value; st.team = VW.on ? '' : ''; } else st.team = t.value; if (VW.on) vwKeep(); MODEF(); } return; }
     if (t.id === 'o_if' && ORG.on) { impFiles(t.files || []); return; }
     if (t.id === 'o_ic' && ORG.on) { impPreview(); return; }
     if (ORG.on && ORG.d) { if (t.id === 'o_lm') { ORG.d.lineMin = num(t.value, 45, 0, 240); orgSave(); } else if (t.id === 'o_gcat') { ORG.gcat = t.value; orgRender(); } else if (t.id === 'rq_k') { RQ.k = t.value; reqSheet(); } else liveChange(t); }
@@ -3202,11 +3328,11 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
   function scClockTick() { const el = $('#an_clk'), m = el && SC.mid && SC.D.matches.find(x => x.id === SC.mid); if (m) el.textContent = clkTx(scP(m), scStOf(SC.mid)); }
   function scRemind() {
     if (!SC.on || !SC.D.at) return;
-    scMine().forEach(m => { const st = scStOf(m.id), k = kickAt(m); if (!k || st.lc === '1' || st.st || m.fin === '1' || SC.rem[m.id]) return; const min = Math.round((k.getTime() - Date.now()) / 60000); if (min <= 15 && min > -30) { SC.rem[m.id] = 1; const t = `Faltan ${Math.max(min, 0)} min para ${scTn(m.h, m.hl)} – ${scTn(m.a, m.al)}: cierra las alineaciones.`; toast('⏰ ' + t); try { if (window.Notification && Notification.permission === 'granted') new Notification('CupPlan360', { body: t }); } catch (e) {} } });
+    scMine().forEach(m => { const st = scStOf(m.id), k = kickAt(m); if (!k || st.lc === '1' || st.st || m.fin === '1' || SC.rem[m.id]) return; const min = Math.round((k.getTime() - Date.now()) / 60000); if (min <= 15 && min > -30) { SC.rem[m.id] = 1; const t = `Faltan ${Math.max(min, 0)} min para ${scTn(m.h, m.hl)} – ${scTn(m.a, m.al)}: cierra las alineaciones.`; toast('⏰ ' + t); try { if (window.Notification && Notification.permission === 'granted' && !puHas('s')) new Notification('CupPlan360', { body: t }); } catch (e) {} } });
   }
   const scRemBanner = () => scMine().filter(m => { const st = scStOf(m.id), k = kickAt(m); if (!k || st.lc === '1' || st.st || m.fin === '1') return false; const min = (k.getTime() - Date.now()) / 60000; return min <= 15 && min > -30; }).map(m => `<div class="warn" style="margin-bottom:8px">⏰ <b>Cierra las alineaciones</b> de ${esc(scTn(m.h, m.hl))} – ${esc(scTn(m.a, m.al))} (${esc(m.t || '')}). <button class="btn s" data-o="anopen" data-id="${esc(m.id)}" style="margin-top:6px">Abrir partido</button></div>`).join('');
   function scRender() {
-    headerFor(SC.D.name || 'Torneo', 'Anotador · CupPlan360', '📝 Anotador', 'menu');
+    headerFor(SC.D.name || 'Torneo', '📝 Anotador', '', 'menu');
     tabsFor(SC.mid ? [['mine', '←', 'Mis partidos']] : [['mine', '📝', 'Mis partidos'], ['games', '📅', 'Calendario'], ['table', '🏆', 'Clasificación']], SC.mid ? '' : SC.tab);
     if (SC.bad) { $('#main').innerHTML = '<div class="card"><h2>Enlace no válido</h2><p class="mut" style="margin-bottom:8px">Este enlace de anotador ya no funciona. Pide uno nuevo al organizador.</p><button class="btn g" data-o="anforget">Salir de este torneo</button></div>'; return; }
     if (!SC.D.at) { $('#main').innerHTML = `<div class="card"><p class="mut">${SC.err ? '⚠ ' + esc(SC.err) : 'Cargando tus partidos…'}</p></div>`; return; }
@@ -3221,14 +3347,14 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
   const scWhen = m => [m.d ? fmtDate(m.d) : 'Sin fecha', m.t, m.f].filter(Boolean).map(esc).join(' · ');
   function scRow(m) {
     const st = scStOf(m.id), fin = scFin(m, st), live = !!st.st && !fin, sc = (m.hg != null && m.ag != null) ? scTx(m) : 'vs', dot = t => SC.lines[m.id + '|' + t] ? '🟢' : '⚪';
-    return `<div class="mr" data-o="anopen" data-id="${esc(m.id)}" style="cursor:pointer"><span><b>${esc(scTn(m.h, m.hl))}</b> ${live ? '🔴' : ''} <b>${sc}</b> <b>${esc(scTn(m.a, m.al))}</b><br><span class="mut">${scWhen(m)}${m.rd ? ' · ' + esc(m.rd) : ''}</span>${!fin && !live && m.h && m.a ? `<br><span class="mut">Alineaciones: ${dot(m.h)} ${esc(scTn(m.h))} · ${dot(m.a)} ${esc(scTn(m.a))}</span>` : ''}<br>${fin ? '<span class="fbadge f">Finalizado</span>' : live ? '<span class="fbadge l">En directo</span>' : st.lc === '1' ? '<span class="fbadge f">🔒 Alineaciones cerradas</span>' : '<span class="fbadge l">Alineaciones abiertas</span>'}</span><span>›</span></div>`;
+    return `<div class="mr" data-o="anopen" data-id="${esc(m.id)}" style="cursor:pointer"><span><b>${esc(scTn(m.h, m.hl))}</b> ${live ? '🔴' : ''} <b>${sc}</b> <b>${esc(scTn(m.a, m.al))}</b><br><span class="mut">${esc((SC.D.cats.find(c => c.id === m.cat) || {}).n || '')} · ${scWhen(m)}${m.rd ? ' · ' + esc(m.rd) : ''}</span>${!fin && !live && m.h && m.a ? `<br><span class="mut">Alineaciones: ${dot(m.h)} ${esc(scTn(m.h))} · ${dot(m.a)} ${esc(scTn(m.a))}</span>` : ''}<br>${fin ? '<span class="fbadge f">Finalizado</span>' : live ? '<span class="fbadge l">En directo</span>' : st.lc === '1' ? '<span class="fbadge f">🔒 Alineaciones cerradas</span>' : '<span class="fbadge l">Alineaciones abiertas</span>'}</span><span>›</span></div>`;
   }
   function scMineView() {
     const l = scMine().sort((a, b) => ((a.d || '9') + (a.t || '')).localeCompare((b.d || '9') + (b.t || ''))), fin = x => scFin(x, scStOf(x.id));
     const act = l.filter(x => !fin(x)), done = l.filter(fin);
     return scRemBanner() + `<div class="card"><h2>Hola${SC.me.n ? ', ' + esc(SC.me.n) : ''}</h2><p class="mut">${l.length ? 'Estos son tus partidos asignados. Ábrelo para ver las alineaciones, cerrarlas 15 minutos antes y anotar. 🟢 alineación recibida, ⚪ falta.' : 'Todavía no tienes partidos asignados. El organizador te los asignará; aparecerán aquí.'}</p></div>`
       + (act.length ? `<div class="card"><h2>Por anotar</h2>${act.map(scRow).join('')}</div>` : '') + (done.length ? `<div class="card"><h2>Finalizados</h2>${done.map(scRow).join('')}</div>` : '')
-      + (window.Notification && Notification.permission === 'default' ? '<div class="card"><h2>Avisos</h2><p class="mut" style="margin-bottom:8px">Activa los avisos para que la app te recuerde cerrar las alineaciones 15 min antes (con la app abierta).</p><button class="btn s g" data-o="anotif">Activar avisos</button></div>' : '') + instMode();
+      + (puCard('s') || (window.Notification && Notification.permission === 'default' ? '<div class="card"><h2>Avisos</h2><p class="mut" style="margin-bottom:8px">Activa los avisos para que la app te recuerde cerrar las alineaciones 15 min antes (con la app abierta).</p><button class="btn s g" data-o="anotif">Activar avisos</button></div>' : '')) + instMode();
   }
   // ---------- ficha del partido ----------
   function scTeamPlayers(mid, tid) {   // alineación de trabajo: plantilla + lo enviado
@@ -3323,7 +3449,7 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
     if (a === 'anopen') { SC.mid = id; SC.wk = {}; SC.tab = 'mine'; scRender(); window.scrollTo(0, 0); return true; }
     if (a === 'anback') { SC.mid = ''; scRender(); return true; }
     if (a === 'anotif') { try { Notification.requestPermission().then(scRender); } catch (e) {} return true; }
-    if (a === 'anforget') { if (confirm('Dejarás de ver este torneo en este dispositivo. Los partidos ya enviados se conservan.')) { if (Object.keys(SC.dirty).length && !confirm('Hay partidos sin enviar al organizador: se perderán. ¿Salir igualmente?')) return true; jset(SCKEY, null); SC.on = false; closeSheet2(); leaveMode(); } return true; }
+    if (a === 'anforget') { if (confirm('Dejarás de ver este torneo en este dispositivo. Los partidos ya enviados se conservan.')) { if (Object.keys(SC.dirty).length && !confirm('Hay partidos sin enviar al organizador: se perderán. ¿Salir igualmente?')) return true; tDrop(); puOff('s'); jset(SCKEY, null); SC.on = false; closeSheet2(); leaveMode(); } return true; }
     if (a === 'anpubwa' || a === 'anpubcp') { const u = `${base()}#v=${SC.pub}`, tx = `Sigue el torneo ${SC.D.name}: horarios, resultados y clasificaciones.\n${u}`; if (a === 'anpubwa') waShare(tx); else copy(tx, 'Enlace copiado'); return true; }
     if (!m) return false;
     if (a === 'anset') { const w = scTeamPlayers(m.id, b.dataset.t), p = w.pl.find(x => x.num === id); if (p) { const on = (SC.D.cats.find(c => c.id === m.cat) || {}).on || 11; if (v === 'S' && p.st !== 'S' && w.pl.filter(x => x.st === 'S').length >= on) { toast('Máximo ' + on + ' titulares'); return true; } p.st = v; if (v !== 'S' && w.c === p.num) w.c = ''; w.dirty = true; scRender(); } return true; }
@@ -3377,9 +3503,9 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
   try { if (history.state && history.state.cp) history.replaceState(null, ''); } catch (e) {}   // tras recargar, la capa anterior ya no existe
   function navLayers() {
     const L = [], mode = ORG.on || CO.on || SC.on || VW.on || STATSLOCK, open = id => { const e = $(id); return !!(e && e.innerHTML.trim()); };
-    if (mode) L.push(() => { if (STATSLOCK && !CO.on) { const c = jget(COKEY); if (c && c.code) { coStart(c.code); return; } } leaveMode(); });
+    if (mode && !(TP.id && isStandalone())) L.push(() => { if (STATSLOCK && !CO.on) { const c = jget(COKEY); if (c && c.code) { coStart(c.code); return; } } leaveMode(); });
     if (ORG.on && ORG.gd) for (let i = 1; i < ORG.gd; i++) L.push(() => gdGo(ORG.gd - 1));
-    else if (ORG.on && ORG.tab !== 'brand') L.push(() => { ORG.tab = 'brand'; MODEF && MODEF(); });
+    else if (ORG.on && ORG.tab !== orgHome()) L.push(() => { ORG.tab = orgHome(); MODEF && MODEF(); });
     if (CO.on && CO.tab !== 'team') L.push(() => { CO.tab = 'team'; MODEF && MODEF(); });
     if (VW.on && VW.tab !== 'games') L.push(() => { VW.tab = 'games'; MODEF && MODEF(); });
     if (SC.on && SC.tab !== 'mine') L.push(() => { SC.tab = 'mine'; MODEF && MODEF(); });
@@ -3406,17 +3532,29 @@ if (TJ && !(S.team && S.team.code === TJ)) openJoin(TJ);
   setInterval(navSync, 400);
 
   // ---------- arranque ----------
+  let salta = false;   // un enlace de invitación pasa a la dirección propia de su torneo
+  { const h = location.hash.match(/[#&]([cvs])=([a-z0-9]{16,64})/), pl = (location.hash.match(/[#&]p=([0-9a-fA-F]{6}-[0-9a-fA-F]{6})/) || [])[1] || '';
+    if (h && !TP.id) { TP.link = 1; if (tCan() && navigator.serviceWorker.controller) { salta = true; location.replace(TDIR + 't-' + tId({ k: h[1], c: h[2], p: pl }) + location.hash); } }
+    else if (h && TP.id) { const q = tAll(); if (!tOk(q[TP.id]) || q[TP.id].c !== h[2]) { q[TP.id] = { k: h[1], c: h[2], p: pl }; jset(TKEY, q); } }
+    else if (TP.id && tOk(tAll()[TP.id])) { TP.k = tAll()[TP.id].k; try { history.replaceState(null, '', location.pathname + tHash(tAll()[TP.id]) + (location.hash ? '&' + location.hash.slice(1) : '')); } catch (e) {} }
+    else if (TP.id) { salta = true; location.replace('index.html'); }
+    else if (!/index\.html$/.test(location.pathname) && location.protocol !== 'file:') { try { history.replaceState(null, '', TDIR + 'index.html' + location.search + location.hash); } catch (e) {} } }
   const hm = location.hash.match(/[#&]c=([a-z0-9]{16,64})/), pm = location.hash.match(/[#&]p=([0-9a-fA-F]{6}-[0-9a-fA-F]{6})/);
   const stored = jget(COKEY);
   const vm = location.hash.match(/[#&]v=([a-z0-9]{16,64})/), sm = location.hash.match(/[#&]s=([a-z0-9]{16,64})/);
   const om = location.hash.match(/[#&]o=([a-z0-9]{20,64})/);
-  if (om) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} welcome(); toast('Abriendo el torneo…'); orgEnter(om[1]); }
+  const av = location.hash.match(/[#&]av=([otsp]\.[0-9a-f]{8})/); if (av && !TP.id) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  if (salta) { /* cambiando de dirección */ }
+  else if (av && !TP.id && puGo(av[1])) { /* abierta desde un aviso */ }
+  else if (TP.k === 'o') { const s = jget(ORGKEY); if (s && s.d) orgOpen(); else orgEnter(tAll()[TP.id].c); }
+  else if (om) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} welcome(); toast('Abriendo el torneo…'); orgEnter(om[1]); }
   else if (vm) viewStart(vm[1], pm && pm[1]);
   else if (sm) scStart(sm[1], pm && pm[1]);
   else if (hm) coStart(hm[1], pm && pm[1], (location.hash.match(/[#&]m=([A-Za-z0-9_-]{1,40})/) || [])[1]);
   else if (locked()) coStart(stored.code);
+  else if (!FAM && !TJ && !jget(ORGKEY) && (jget(SCKEY) || {}).code) scStart(jget(SCKEY).code);   // el anotador vuelve directo a sus partidos
   else if (!FAM) { if (TJ) render(); else if (privAuto()) { PRIV.on = true; $('#wizbox').innerHTML = ''; render(); } else welcome(); }
-  syncLock();
+  syncLock(); tMove();
   if ('serviceWorker' in navigator && location.protocol !== 'file:' && window.isSecureContext) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   window.__cp = { ORG, CO, SC, applyTheme, PRESETS };
 })();
